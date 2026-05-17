@@ -1,0 +1,50 @@
+{
+    "job_id": "XNAS-20250910-L5CVXHKNGL",
+    "files": [
+        {
+            "filename": "condition.json",
+            "size": 48722,
+            "hash": "sha256:53bd14b08c779a50116d87da8315fe3a03ca66819f103de2da46c53879d6f6dc",
+            "urls": {
+                "https": "https://api.databento.com/v0/batch/download/DB67UDRU/XNAS-20250910-L5CVXHKNGL/condition.json",
+                "ftp": "ftp://ftp.databento.com/DB67UDRU/XNAS-20250910-L5CVXHKNGL/condition.json"
+            }
+        },
+        {
+            "filename": "metadata.json",
+            "size": 885,
+            "hash": "sha256:ff7b134fd5c553f54e88150707f98a298775343c7f8ae2a027036b66986820db",
+            "urls": {
+                "https": "https://api.databento.com/v0/batch/download/DB67UDRU/XNAS-20250910-L5CVXHKNGL/metadata.json",
+                "ftp": "ftp://ftp.databento.com/DB67UDRU/XNAS-20250910-L5CVXHKNGL/metadata.json"
+            }
+        },
+        {
+            "filename": "symbology.json",
+            "size": 2163,
+            "hash": "sha256:8e27b59112194e3f1796bf3ad43b69ff13fc915cff4f893657da5cfe73ce5b15",
+            "urls": {
+                "https": "https://api.databento.com/v0/batch/download/DB67UDRU/XNAS-20250910-L5CVXHKNGL/symbology.json",
+                "ftp": "ftp://ftp.databento.com/DB67UDRU/XNAS-20250910-L5CVXHKNGL/symbology.json"
+            }
+        },
+        {
+            "filename": "symbology.csv",
+            "size": 136350,
+            "hash": "sha256:ed2f3e59198e44afa530e23a41db23882aba08ee4fe18a1d857692dc729b1a46",
+            "urls": {
+                "https": "https://api.databento.com/v0/batch/download/DB67UDRU/XNAS-20250910-L5CVXHKNGL/symbology.csv",
+                "ftp": "ftp://ftp.databento.com/DB67UDRU/XNAS-20250910-L5CVXHKNGL/symbology.csv"
+            }
+        },
+        {
+            "filename": "xnas-itch-20240111-20250731.ohlcv-1m.csv",
+            "size": 100373185,
+            "hash": "sha256:ebd3ec966d099a01be76c390c6f85136bcf3e96ecbd79ce96b0dc056e1565d6b",
+            "urls": {
+                "https": "https://api.databento.com/v0/batch/download/DB67UDRU/XNAS-20250910-L5CVXHKNGL/xnas-itch-20240111-20250731.ohlcv-1m.csv",
+                "ftp": "ftp://ftp.databento.com/DB67UDRU/XNAS-20250910-L5CVXHKNGL/xnas-itch-20240111-20250731.ohlcv-1m.csv"
+            }
+        }
+    ]
+}

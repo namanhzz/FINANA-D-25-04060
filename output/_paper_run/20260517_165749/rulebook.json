@@ -1,0 +1,24 @@
+{
+  "timestamp": "20260517_165749",
+  "repo_root": "C:\\Users\\naman\\Documents\\Data",
+  "python": "3.10.6",
+  "env_overrides": {
+    "M1_BOOTSTRAP_B": "2000",
+    "M2_BOOT_REPS": "2000",
+    "M2_BOOT_SEED": "42",
+    "M3_BOOT_REPS": "2000",
+    "M3_BOOT_SEED": "42",
+    "PLACEBO_BOOTSTRAP_B": "2000",
+    "MONEY_BOOT_B": "2000",
+    "M1_COVERAGE_FRAC": "0.85",
+    "M1_PARITY_MEDIAN_MAX": "500",
+    "M1_PARITY_P95_MAX": "1000"
+  },
+  "input_hashes_sha256": {
+    "data\\etf\\etf_daily.csv": "05f7dcbf3a85d810aee0989fe258a66ef8df9c9ecf31e2f705f992dd26f93e51",
+    "data\\etf\\nav_daily.csv": "69c523f3bd2bbc3be5d7fdba60b476c8217ea059d9051b339a8ddcf44cf4eb03",
+    "data\\etf\\standardized_daily\\etf_pooled.csv": "31b492c8a583e652f3d6ce40ece84e7e8f6f6178f8351e1887f8e048532cf1c0",
+    "data\\market\\btc-usd\\btc_usd_1min_ohlcv.csv": "6923b65248113dd7728d0b91f2edf0725394b7c69356556ee5d6712f6b995fef",
+    "data\\reference\\holidays.csv": "44d321fc11fe96ffb93bb0b77a60b7abb42cca1baedeedbea109637476836d0b"
+  }
+}

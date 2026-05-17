@@ -1,0 +1,232 @@
+{
+  "n": 104,
+  "r2": 0.9883406258587732,
+  "clusters": 13,
+  "included_etfs": [
+    "ARKB",
+    "BITB",
+    "BRRR",
+    "BTCO",
+    "EZBC",
+    "FBTC",
+    "GBTC",
+    "IBIT"
+  ],
+  "target_coef": {
+    "name": "abs_r_hol_pct",
+    "index": 1,
+    "beta": 114.98123651734278,
+    "se": 5.575619227616191,
+    "t": 20.62214649591522,
+    "p": 1.73679420431746e-94,
+    "p_boot": 0.006496751624187906,
+    "ci_boot_pct": {
+      "level": 0.95,
+      "lower": 105.41162105703117,
+      "upper": 124.83899314865474,
+      "valid_B": 2000,
+      "method": "percentile"
+    }
+  },
+  "notes": {
+    "spec": "M3: abs_gap_bps ~ abs_r_hol_pct + ETF FE + Month FE",
+    "cluster": "calendar-week (ISO year-week)",
+    "bootstrap_B": 2000
+  },
+  "bootstrap_ci_percentile": {
+    "level": 0.95,
+    "lower": 105.41162105703117,
+    "upper": 124.83899314865474,
+    "valid_B": 2000,
+    "summary": {
+      "mean": 114.96196051065073,
+      "std": 4.904044883708673,
+      "min": 102.65379035856193,
+      "max": 127.30868267612368,
+      "p01": 103.95306971915664,
+      "p05": 106.8701723949057,
+      "p50": 114.98123651734278,
+      "p95": 123.38044181078021,
+      "p99": 126.00940331552897
+    }
+  },
+  "loco": {
+    "rows": [
+      {
+        "dropped_cluster": "2024-W08",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 115.26992946781044,
+        "se_cluster_week": 5.572870612532242,
+        "t_stat": 20.684120892487982,
+        "p_value": 4.8147001870131496e-95,
+        "r2": 0.9885335425061054
+      },
+      {
+        "dropped_cluster": "2024-W14",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 121.44451639536878,
+        "se_cluster_week": 1.9100970343699404,
+        "t_stat": 63.58028634677618,
+        "p_value": 0.0,
+        "r2": 0.9899432910137229
+      },
+      {
+        "dropped_cluster": "2024-W22",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 116.01497185300057,
+        "se_cluster_week": 5.467206881301796,
+        "t_stat": 21.220153978401537,
+        "p_value": 6.221994743228373e-100,
+        "r2": 0.9890833462503955
+      },
+      {
+        "dropped_cluster": "2024-W25",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 113.49193908475262,
+        "se_cluster_week": 6.062818288288452,
+        "t_stat": 18.71933706210279,
+        "p_value": 3.4441086370000656e-78,
+        "r2": 0.9898537088623998
+      },
+      {
+        "dropped_cluster": "2024-W27",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 114.98123651734278,
+        "se_cluster_week": 5.600777904673678,
+        "t_stat": 20.529511877518736,
+        "p_value": 1.1734769443365254e-93,
+        "r2": 0.963474996076575
+      },
+      {
+        "dropped_cluster": "2024-W48",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 114.98123651734272,
+        "se_cluster_week": 5.600777904673694,
+        "t_stat": 20.52951187751867,
+        "p_value": 1.1734769443381638e-93,
+        "r2": 0.9878555829890632
+      },
+      {
+        "dropped_cluster": "2024-W52",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 114.98123651734281,
+        "se_cluster_week": 5.600777904673659,
+        "t_stat": 20.52951187751881,
+        "p_value": 1.1734769443347202e-93,
+        "r2": 0.9918865844570841
+      },
+      {
+        "dropped_cluster": "2025-W01",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 98.85592517723038,
+        "se_cluster_week": 5.835319590620143,
+        "t_stat": 16.940961611791437,
+        "p_value": 2.244259124758528e-64,
+        "r2": 0.9895856181231265
+      },
+      {
+        "dropped_cluster": "2025-W04",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 98.85592517723012,
+        "se_cluster_week": 5.835319590620333,
+        "t_stat": 16.940961611790843,
+        "p_value": 2.244259124781123e-64,
+        "r2": 0.9895139734502975
+      },
+      {
+        "dropped_cluster": "2025-W08",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 115.26992946781054,
+        "se_cluster_week": 5.572870612532215,
+        "t_stat": 20.6841208924881,
+        "p_value": 4.814700187001628e-95,
+        "r2": 0.9886398213632227
+      },
+      {
+        "dropped_cluster": "2025-W17",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 121.44451639536896,
+        "se_cluster_week": 1.910097034369928,
+        "t_stat": 63.58028634677668,
+        "p_value": 0.0,
+        "r2": 0.9900662847871337
+      },
+      {
+        "dropped_cluster": "2025-W22",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 116.01497185300067,
+        "se_cluster_week": 5.467206881301777,
+        "t_stat": 21.22015397840163,
+        "p_value": 6.2219947432165e-100,
+        "r2": 0.9891583416648704
+      },
+      {
+        "dropped_cluster": "2025-W25",
+        "n": 96,
+        "clusters_after_drop": 12,
+        "beta": 113.49193908475243,
+        "se_cluster_week": 6.0628182882884945,
+        "t_stat": 18.71933706210263,
+        "p_value": 3.444108637010668e-78,
+        "r2": 0.9898421275713364
+      }
+    ],
+    "summary": {
+      "n_drops": 13,
+      "n_valid": 13,
+      "beta_min": 98.85592517723012,
+      "beta_max": 121.44451639536896,
+      "beta_median": 114.98123651734281,
+      "beta_mean": 113.46909796218105,
+      "beta_std": 6.955896206801506,
+      "max_abs_drop_from_baseline": 16.12531134011266,
+      "baseline_beta": 114.98123651734278
+    }
+  },
+  "exact_signflip": {
+    "t_obs": 20.62214649591522,
+    "G": 13,
+    "total_enumerations": 8192,
+    "valid_fits": 8192,
+    "count_extreme_or_equal": 51,
+    "p_perm": 0.0062255859375,
+    "t_perm_summary": {
+      "mean": 0.02320346453248487,
+      "std": 5.49921335785111,
+      "min": -20.78145146745224,
+      "max": 20.781451467452534,
+      "p025": -14.216912242257651,
+      "p05": -11.046799350178183,
+      "p50": 0.15577996567974034,
+      "p95": 11.046799350178341,
+      "p975": 14.216912242257889
+    },
+    "method": "Exact 2^G enumeration of Rademacher cluster sign-flips on restricted (null-imposed) residuals."
+  },
+  "debug": {
+    "total_after_holiday_rows": 104,
+    "non_nan_abs_r_hol_pct": 104,
+    "non_nan_y_m3_bps": 104,
+    "regression_rows": 104,
+    "unique_dates_non_nan": 13,
+    "first_five_dates_non_nan": [
+      "2024-02-20",
+      "2024-04-01",
+      "2024-05-28",
+      "2024-06-20",
+      "2024-07-05"
+    ]
+  }
+}

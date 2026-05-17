@@ -1,0 +1,1094 @@
+{
+  "timestamp": "20260517_165749",
+  "rulebook": "rulebook.json",
+  "run_log": "run_log.txt",
+  "step_summary": [
+    {
+      "name": "build_variables_primary",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/build_variables.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 1.8
+    },
+    {
+      "name": "build_variables_alt",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/build_variables.py"
+      ],
+      "env_extra": {
+        "FORCE_VARIANT": "alt",
+        "OUT_DATA_PATH": "data/analysis/weekend_gap_variables_alt.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 1.7
+    },
+    {
+      "name": "clean_primary",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/clean_variables.py"
+      ],
+      "env_extra": {
+        "CLEAN_INPUT_PATH": "data/analysis/weekend_gap_variables.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 0.2
+    },
+    {
+      "name": "clean_alt",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/clean_variables.py"
+      ],
+      "env_extra": {
+        "CLEAN_INPUT_PATH": "data/analysis/weekend_gap_variables_alt.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 0.1
+    },
+    {
+      "name": "normalize_primary",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/normalize_variables.py"
+      ],
+      "env_extra": {
+        "NORMALIZE_INPUT_PATH": "data/analysis/weekend_gap_variables_cleaned.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 0.4
+    },
+    {
+      "name": "normalize_alt",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/normalize_variables.py"
+      ],
+      "env_extra": {
+        "NORMALIZE_INPUT_PATH": "data/analysis/weekend_gap_variables_cleaned_alt.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 0.4
+    },
+    {
+      "name": "verify_normalization",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/verify_normalization.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 0.3
+    },
+    {
+      "name": "m1_gap_equation_with_drift",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/m1_gap_equation.py"
+      ],
+      "env_extra": {
+        "M1_INPUT_PATH": "data/analysis/weekend_gap_variables_normalized.csv",
+        "M1_ALT_INPUT_PATH": "data/analysis/weekend_gap_variables_normalized_alt.csv"
+      },
+      "returncode": 0,
+      "elapsed_sec": 19.5
+    },
+    {
+      "name": "m2_liquidity_stress",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/m2_liquidity_stress.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 71.7
+    },
+    {
+      "name": "m3_holiday_replication",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/m3_holiday_replication.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 16.7
+    },
+    {
+      "name": "placebo_m1_lead",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/placebo_m1_lead.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 14.1
+    },
+    {
+      "name": "pooling_per_etf",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/pooling_per_etf.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 0.8
+    },
+    {
+      "name": "money_table",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/money_table.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 17.9
+    },
+    {
+      "name": "selection_bias",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/selection_bias.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 0.4
+    },
+    {
+      "name": "diagnostics_plots",
+      "cmd": [
+        "C:\\Users\\naman\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "scripts/diagnostics_plots.py"
+      ],
+      "returncode": 0,
+      "elapsed_sec": 0.9
+    }
+  ],
+  "canonical_artifacts": {
+    "m1": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755",
+    "m2": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress",
+    "m3": "C:\\Users\\naman\\Documents\\Data\\output\\m3_holiday_replication",
+    "placebo": "C:\\Users\\naman\\Documents\\Data\\output\\placebo_tests\\20260517_165949",
+    "money_table": "C:\\Users\\naman\\Documents\\Data\\output\\money_table\\20260517_165958",
+    "selection_bias": "C:\\Users\\naman\\Documents\\Data\\output\\selection_bias\\20260517_170015",
+    "pooling_heterogeneity": "C:\\Users\\naman\\Documents\\Data\\output\\analysis_pooling\\20260517_165957"
+  },
+  "paper_numbers": {
+    "M1_parsimonious_headline": {
+      "spec": "abs_gap_bps ~ abs_r_wkend_pct + I[r_wkend<0] + ETF FE + Month FE",
+      "beta_1": 76.73220385075334,
+      "se_cluster_week": 7.72412446525096,
+      "p_cluster": 0.0,
+      "p_boot": 0.0,
+      "r2": 0.7002627976618643,
+      "n": 571,
+      "clusters": 73,
+      "benchmark_test_vs_100": {
+        "null_value": 100.0,
+        "rationale": "Frictionless arbitrage / one-for-one pass-through: 1% weekend BTC move maps to 100 bps of |Gap|.",
+        "beta_hat": 76.73220385075334,
+        "se_cluster_week": 7.72412446525096,
+        "t_wald": -3.0123538601589175,
+        "p_wald_two_sided": 0.002592302201698926,
+        "t_obs_boot": -3.0123538601589175,
+        "p_boot_two_sided": 0.0,
+        "B": 2000,
+        "wild_bootstrap_seed": 124,
+        "t_boot_endpoints": {
+          "level": 0.95,
+          "lower": -1.0755754967992928,
+          "upper": 1.0422321029436437,
+          "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+        },
+        "implied_friction_wedge_bps": 23.267796149246664
+      },
+      "source_json": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_parsim_full.json",
+      "source_tstats_null0": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_parsim_tstats_null0.csv",
+      "source_tstats_null100": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_parsim_tstats_null100.csv"
+    },
+    "M1_expanded_appendix": {
+      "spec": "M1 + abs_prem_bps + te_bps + is_after_holiday",
+      "beta_1": 77.56690869867239,
+      "se_cluster_week": 7.279329000325323,
+      "p_cluster": 0.0,
+      "p_boot": 0.0,
+      "r2": 0.714903904727367,
+      "n": 571,
+      "clusters": 73,
+      "benchmark_test_vs_100": {
+        "null_value": 100.0,
+        "rationale": "Frictionless arbitrage / one-for-one pass-through: 1% weekend BTC move maps to 100 bps of |Gap|.",
+        "beta_hat": 77.56690869867239,
+        "se_cluster_week": 7.279329000325323,
+        "t_wald": -3.0817526313654793,
+        "p_wald_two_sided": 0.0020578577148340216,
+        "t_obs_boot": -3.0817526313654793,
+        "p_boot_two_sided": 0.0,
+        "B": 2000,
+        "wild_bootstrap_seed": 124,
+        "t_boot_endpoints": {
+          "level": 0.95,
+          "lower": -1.0558184019499854,
+          "upper": 1.0593339017184926,
+          "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+        },
+        "implied_friction_wedge_bps": 22.433091301327607
+      },
+      "source_json": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_full_full.json",
+      "source_tstats_null0": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_full_tstats_null0.csv",
+      "source_tstats_null100": "C:\\Users\\naman\\Documents\\Data\\output\\models_inference\\20260517_165755\\m1_full_tstats_null100.csv"
+    },
+    "M1_drift_check": {
+      "beta1_primary": 77.56690869867239,
+      "beta1_alternative": 79.30473365271462,
+      "drift_pct": 2.240420539115759,
+      "threshold_pct": 30.0,
+      "validation_pass": true,
+      "pval_primary": 0.0,
+      "pval_alternative": 0.0,
+      "bootstrap_primary": {
+        "B": 2000,
+        "seed": 123,
+        "null_value": 0.0,
+        "t_obs": 10.655777296946715,
+        "p_wild_cluster": 0.0,
+        "t_stats_summary": {
+          "mean": 0.0013652160691299518,
+          "std": 0.6734690300029635,
+          "min": -1.4587826198843392,
+          "max": 1.4397278724519311,
+          "p01": -1.2069866811462058,
+          "p025": -1.093527920559435,
+          "p05": -0.9766610948892206,
+          "p50": -0.012669152317168319,
+          "p95": 0.9806663950680227,
+          "p975": 1.0693439929518112,
+          "p99": 1.1999088978443857
+        },
+        "t_boot_endpoints": {
+          "level": 0.95,
+          "lower": -1.093527920559435,
+          "upper": 1.0693439929518112,
+          "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+        }
+      },
+      "bootstrap_alternative": {
+        "B": 2000,
+        "seed": 123,
+        "null_value": 0.0,
+        "t_obs": 11.940740286805356,
+        "p_wild_cluster": 0.0,
+        "t_stats_summary": {
+          "mean": 0.0006145549348705624,
+          "std": 0.49133643083801354,
+          "min": -1.3566800809699568,
+          "max": 1.4326318104422069,
+          "p01": -1.0382740001542883,
+          "p025": -0.918743616788429,
+          "p05": -0.7891965977102473,
+          "p50": 0.0017580985677403092,
+          "p95": 0.7839183443250023,
+          "p975": 0.8852995015936859,
+          "p99": 1.0458977370579687
+        },
+        "t_boot_endpoints": {
+          "level": 0.95,
+          "lower": -0.918743616788429,
+          "upper": 0.8852995015936859,
+          "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+        }
+      },
+      "input_primary": "data/analysis/weekend_gap_variables_normalized.csv",
+      "input_alternative": "data/analysis/weekend_gap_variables_normalized_alt.csv"
+    },
+    "M2_liquidity_stress": {
+      "volume": {
+        "beta_target": 0.0007747522142352084,
+        "se_cluster_week": 0.00031481170078380877,
+        "p_cluster": 0.013854960724446195,
+        "p_boot": 0.08745627186406797,
+        "ci_boot_pct": {
+          "level": 0.95,
+          "lower": 0.00026606270639728226,
+          "upper": 0.0012862156488374968,
+          "valid_B": 2000,
+          "method": "percentile",
+          "summary": {
+            "mean": 0.000766947738781162,
+            "std": 0.0003020401812411274,
+            "min": 8.253174946796734e-05,
+            "max": 0.0013987438828219918,
+            "p01": 0.0002163808803887286,
+            "p025": 0.0002660627063972822,
+            "p05": 0.0003214757445977329,
+            "p50": 0.0007532363132054144,
+            "p95": 0.001228707823239387,
+            "p975": 0.0012862156488374968,
+            "p99": 0.0013163841996020951
+          }
+        },
+        "r2": 0.9119363451947419,
+        "n": 571,
+        "clusters": 73,
+        "source_table": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_volume_table.csv",
+        "source_beta_boot": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_volume_beta_boot.csv"
+      },
+      "premium": {
+        "beta_target": 0.009798236696734557,
+        "se_cluster_week": 0.008870590561197073,
+        "p_cluster": 0.2693435870384755,
+        "p_boot": 0.4362818590704648,
+        "ci_boot_pct": {
+          "level": 0.95,
+          "lower": -0.006840076358792858,
+          "upper": 0.025989226561974704,
+          "valid_B": 2000,
+          "method": "percentile",
+          "summary": {
+            "mean": 0.00963822812170994,
+            "std": 0.008571165799142166,
+            "min": -0.01826550947495905,
+            "max": 0.03406956789091405,
+            "p01": -0.00927558588602451,
+            "p025": -0.006840076358792858,
+            "p05": -0.004780873763915254,
+            "p50": 0.009608203913014611,
+            "p95": 0.023484874715000954,
+            "p975": 0.025989226561974704,
+            "p99": 0.028418384303001056
+          }
+        },
+        "r2": 0.3169049336579365,
+        "n": 571,
+        "clusters": 73,
+        "source_table": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_premium_table.csv",
+        "source_beta_boot": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_premium_beta_boot.csv"
+      },
+      "te": {
+        "beta_target": 0.005306631939842722,
+        "se_cluster_week": 0.0038755820227203415,
+        "p_cluster": 0.17092184655911558,
+        "p_boot": 0.35732133933033483,
+        "ci_boot_pct": {
+          "level": 0.95,
+          "lower": -0.0014075768529518524,
+          "upper": 0.012072046368487493,
+          "valid_B": 2000,
+          "method": "percentile",
+          "summary": {
+            "mean": 0.005363423422249209,
+            "std": 0.003779744381524079,
+            "min": -0.005192582399395659,
+            "max": 0.015406994243854933,
+            "p01": -0.0023356258646788073,
+            "p025": -0.0014075768529518528,
+            "p05": -0.0006616799042903343,
+            "p50": 0.0054034241022642504,
+            "p95": 0.011278950421236559,
+            "p975": 0.012072046368487493,
+            "p99": 0.01318456731013068
+          }
+        },
+        "r2": 0.23433385992588118,
+        "n": 571,
+        "clusters": 73,
+        "source_table": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_te_table.csv",
+        "source_beta_boot": "C:\\Users\\naman\\Documents\\Data\\output\\m2_liquidity_stress\\m2_te_beta_boot.csv"
+      }
+    },
+    "M3_holiday_replication": {
+      "beta": 114.98123651734278,
+      "se_cluster_week": 5.575619227616191,
+      "p_cluster": 1.73679420431746e-94,
+      "p_boot": 0.006496751624187906,
+      "ci_boot_pct": {
+        "level": 0.95,
+        "lower": 105.41162105703117,
+        "upper": 124.83899314865474,
+        "valid_B": 2000,
+        "method": "percentile"
+      },
+      "r2": 0.9883406258587732,
+      "n": 104,
+      "clusters": 13,
+      "loco": {
+        "rows": [
+          {
+            "dropped_cluster": "2024-W08",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 115.26992946781044,
+            "se_cluster_week": 5.572870612532242,
+            "t_stat": 20.684120892487982,
+            "p_value": 4.8147001870131496e-95,
+            "r2": 0.9885335425061054
+          },
+          {
+            "dropped_cluster": "2024-W14",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 121.44451639536878,
+            "se_cluster_week": 1.9100970343699404,
+            "t_stat": 63.58028634677618,
+            "p_value": 0.0,
+            "r2": 0.9899432910137229
+          },
+          {
+            "dropped_cluster": "2024-W22",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 116.01497185300057,
+            "se_cluster_week": 5.467206881301796,
+            "t_stat": 21.220153978401537,
+            "p_value": 6.221994743228373e-100,
+            "r2": 0.9890833462503955
+          },
+          {
+            "dropped_cluster": "2024-W25",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 113.49193908475262,
+            "se_cluster_week": 6.062818288288452,
+            "t_stat": 18.71933706210279,
+            "p_value": 3.4441086370000656e-78,
+            "r2": 0.9898537088623998
+          },
+          {
+            "dropped_cluster": "2024-W27",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 114.98123651734278,
+            "se_cluster_week": 5.600777904673678,
+            "t_stat": 20.529511877518736,
+            "p_value": 1.1734769443365254e-93,
+            "r2": 0.963474996076575
+          },
+          {
+            "dropped_cluster": "2024-W48",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 114.98123651734272,
+            "se_cluster_week": 5.600777904673694,
+            "t_stat": 20.52951187751867,
+            "p_value": 1.1734769443381638e-93,
+            "r2": 0.9878555829890632
+          },
+          {
+            "dropped_cluster": "2024-W52",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 114.98123651734281,
+            "se_cluster_week": 5.600777904673659,
+            "t_stat": 20.52951187751881,
+            "p_value": 1.1734769443347202e-93,
+            "r2": 0.9918865844570841
+          },
+          {
+            "dropped_cluster": "2025-W01",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 98.85592517723038,
+            "se_cluster_week": 5.835319590620143,
+            "t_stat": 16.940961611791437,
+            "p_value": 2.244259124758528e-64,
+            "r2": 0.9895856181231265
+          },
+          {
+            "dropped_cluster": "2025-W04",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 98.85592517723012,
+            "se_cluster_week": 5.835319590620333,
+            "t_stat": 16.940961611790843,
+            "p_value": 2.244259124781123e-64,
+            "r2": 0.9895139734502975
+          },
+          {
+            "dropped_cluster": "2025-W08",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 115.26992946781054,
+            "se_cluster_week": 5.572870612532215,
+            "t_stat": 20.6841208924881,
+            "p_value": 4.814700187001628e-95,
+            "r2": 0.9886398213632227
+          },
+          {
+            "dropped_cluster": "2025-W17",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 121.44451639536896,
+            "se_cluster_week": 1.910097034369928,
+            "t_stat": 63.58028634677668,
+            "p_value": 0.0,
+            "r2": 0.9900662847871337
+          },
+          {
+            "dropped_cluster": "2025-W22",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 116.01497185300067,
+            "se_cluster_week": 5.467206881301777,
+            "t_stat": 21.22015397840163,
+            "p_value": 6.2219947432165e-100,
+            "r2": 0.9891583416648704
+          },
+          {
+            "dropped_cluster": "2025-W25",
+            "n": 96,
+            "clusters_after_drop": 12,
+            "beta": 113.49193908475243,
+            "se_cluster_week": 6.0628182882884945,
+            "t_stat": 18.71933706210263,
+            "p_value": 3.444108637010668e-78,
+            "r2": 0.9898421275713364
+          }
+        ],
+        "summary": {
+          "n_drops": 13,
+          "n_valid": 13,
+          "beta_min": 98.85592517723012,
+          "beta_max": 121.44451639536896,
+          "beta_median": 114.98123651734281,
+          "beta_mean": 113.46909796218105,
+          "beta_std": 6.955896206801506,
+          "max_abs_drop_from_baseline": 16.12531134011266,
+          "baseline_beta": 114.98123651734278
+        }
+      },
+      "exact_signflip": {
+        "t_obs": 20.62214649591522,
+        "G": 13,
+        "total_enumerations": 8192,
+        "valid_fits": 8192,
+        "count_extreme_or_equal": 51,
+        "p_perm": 0.0062255859375,
+        "t_perm_summary": {
+          "mean": 0.02320346453248487,
+          "std": 5.49921335785111,
+          "min": -20.78145146745224,
+          "max": 20.781451467452534,
+          "p025": -14.216912242257651,
+          "p05": -11.046799350178183,
+          "p50": 0.15577996567974034,
+          "p95": 11.046799350178341,
+          "p975": 14.216912242257889
+        },
+        "method": "Exact 2^G enumeration of Rademacher cluster sign-flips on restricted (null-imposed) residuals."
+      },
+      "source_table": "C:\\Users\\naman\\Documents\\Data\\output\\m3_holiday_replication\\m3_table.csv",
+      "source_loco_table": "C:\\Users\\naman\\Documents\\Data\\output\\m3_holiday_replication\\m3_loco_table.csv",
+      "source_signflip_tstats": "C:\\Users\\naman\\Documents\\Data\\output\\m3_holiday_replication\\m3_signflip_tstats.csv"
+    },
+    "placebo_lead": {
+      "report_json": "C:\\Users\\naman\\Documents\\Data\\output\\placebo_tests\\20260517_165949\\debug.json",
+      "summary": {
+        "corr_abs_r_t_r_t1": -0.1063672855609391,
+        "n_mondays": 73,
+        "n_consecutive_pairs": 66,
+        "p1": {
+          "n": 448,
+          "clusters": 56
+        },
+        "p2": {
+          "n": 448,
+          "clusters": 56
+        },
+        "fwl": {
+          "beta_res": -6.679441847393085,
+          "se_res": 3.19717518354859,
+          "t_res": -2.0891698026942263,
+          "p_res_cluster": 0.036692440677216887
+        },
+        "spot_check": [
+          {
+            "monday_t": "2024-01-29",
+            "abs_r_t": 0.005673,
+            "monday_t1": "2024-02-05",
+            "abs_r_t1": 0.909543
+          },
+          {
+            "monday_t": "2024-02-05",
+            "abs_r_t": 0.909543,
+            "monday_t1": "2024-02-12",
+            "abs_r_t1": 1.218077
+          },
+          {
+            "monday_t": "2024-02-26",
+            "abs_r_t": 0.61496,
+            "monday_t1": "2024-03-04",
+            "abs_r_t1": 4.472094
+          },
+          {
+            "monday_t": "2024-03-04",
+            "abs_r_t": 4.472094,
+            "monday_t1": "2024-03-11",
+            "abs_r_t1": 4.139046
+          },
+          {
+            "monday_t": "2024-03-11",
+            "abs_r_t": 4.139046,
+            "monday_t1": "2024-03-18",
+            "abs_r_t1": 1.280894
+          }
+        ]
+      }
+    },
+    "money_table": {
+      "selection": {
+        "rule": "Top-decile by |r^{Wkend}| among Monday observations for included ETFs",
+        "q": 0.9,
+        "p90_threshold_abs_r_wkend_pct": 5.200357,
+        "include_ties": true,
+        "n_etf_dates": 64,
+        "n_mondays": 8
+      },
+      "levels": {
+        "etf_date": {
+          "included_etfs": [
+            "ARKB",
+            "BITB",
+            "BRRR",
+            "BTCO",
+            "EZBC",
+            "FBTC",
+            "GBTC",
+            "IBIT"
+          ],
+          "overpay_per_1m": {
+            "median_1m": 3230.0,
+            "p25_1m": 1140.0,
+            "p75_1m": 4960.0,
+            "ci95_low_1m": 1620.0,
+            "ci95_high_1m": 4620.0,
+            "median_10m": 32300.0,
+            "p25_10m": 11400.0,
+            "p75_10m": 49600.0,
+            "ci95_low_10m": 16200.0,
+            "ci95_high_10m": 46200.0
+          },
+          "te_per_1m_abs": {
+            "median_1m": 1020.0,
+            "p25_1m": 440.0,
+            "p75_1m": 1790.0,
+            "ci95_low_1m": 530.0,
+            "ci95_high_1m": 1530.0,
+            "median_10m": 10200.0,
+            "p25_10m": 4400.0,
+            "p75_10m": 17900.0,
+            "ci95_low_10m": 5300.0,
+            "ci95_high_10m": 15300.0
+          },
+          "te_open_per_1m_abs": {
+            "median_1m": 1940.0,
+            "p25_1m": 540.0,
+            "p75_1m": 4730.0,
+            "ci95_low_1m": 560.0,
+            "ci95_high_1m": 4790.0,
+            "median_10m": 19400.0,
+            "p25_10m": 5400.0,
+            "p75_10m": 47300.0,
+            "ci95_low_10m": 5600.0,
+            "ci95_high_10m": 47900.0
+          }
+        },
+        "event": {
+          "N_mondays": 8,
+          "overpay_per_1m": {
+            "median_1m": 4040.0,
+            "p25_1m": 2590.0,
+            "p75_1m": 4760.0,
+            "ci95_low_1m": 2720.0,
+            "ci95_high_1m": 4740.0,
+            "median_10m": 40400.0,
+            "p25_10m": 25900.0,
+            "p75_10m": 47600.0,
+            "ci95_low_10m": 27200.0,
+            "ci95_high_10m": 47400.0
+          },
+          "te_per_1m_abs": {
+            "median_1m": 1100.0,
+            "p25_1m": 740.0,
+            "p75_1m": 1810.0,
+            "ci95_low_1m": 790.0,
+            "ci95_high_1m": 1770.0,
+            "median_10m": 11000.0,
+            "p25_10m": 7400.0,
+            "p75_10m": 18100.0,
+            "ci95_low_10m": 7900.0,
+            "ci95_high_10m": 17700.0
+          },
+          "te_open_per_1m_abs": {
+            "median_1m": 1950.0,
+            "p25_1m": 1430.0,
+            "p75_1m": 4510.0,
+            "ci95_low_1m": 1270.0,
+            "ci95_high_1m": 4240.0,
+            "median_10m": 19500.0,
+            "p25_10m": 14300.0,
+            "p75_10m": 45100.0,
+            "ci95_low_10m": 12700.0,
+            "ci95_high_10m": 42400.0
+          }
+        }
+      },
+      "bootstrap": {
+        "B": 2000,
+        "block": "date",
+        "ci": "percentile 2.5-97.5"
+      },
+      "source_summary": "C:\\Users\\naman\\Documents\\Data\\output\\money_table\\20260517_165958\\summary.csv",
+      "source_top5_cases": "C:\\Users\\naman\\Documents\\Data\\output\\money_table\\20260517_165958\\top5_cases.csv"
+    },
+    "selection_bias": {
+      "model": "P(open_missing_flag = 1) ~ |r_wkend|_pct + ETF FE + Month FE (linear probability model, cluster SE by ISO week)",
+      "results": {
+        "full_panel": {
+          "sample": "full_pre_clean_monday",
+          "n": 785,
+          "n_clusters_iso_week": 74,
+          "p_missing_unconditional": 0.0980891719745223,
+          "n_missing": 77,
+          "r2": 0.5971358868956791,
+          "target_coef": {
+            "name": "abs_r_wkend_pct",
+            "beta": -0.005112498467274185,
+            "se_cluster_week": 0.0017452183162847967,
+            "t_stat": -2.9294320484543275,
+            "p_value_two_sided": 0.0033958205195325775,
+            "interpretation": "Change in P(open_missing) per 1% absolute weekend BTC return, conditional on ETF FE + Month FE.",
+            "implied_bias_direction_on_M1_beta_1": "AWAY_FROM_ZERO",
+            "implied_bias_explanation": "Negative coef => high-|r_wkend| Mondays are preferentially retained. M1 over-represents the extreme tails, potentially biasing beta_1 away from zero. The true pass-through is likely SMALLER than reported."
+          },
+          "all_coefs": {
+            "names": [
+              "Intercept",
+              "abs_r_wkend_pct",
+              "ETF:BITB",
+              "ETF:BRRR",
+              "ETF:BTCO",
+              "ETF:BTCW",
+              "ETF:DEFI",
+              "ETF:EZBC",
+              "ETF:FBTC",
+              "ETF:GBTC",
+              "ETF:HODL",
+              "ETF:IBIT",
+              "Mon:2024-02",
+              "Mon:2024-03",
+              "Mon:2024-04",
+              "Mon:2024-05",
+              "Mon:2024-06",
+              "Mon:2024-07",
+              "Mon:2024-08",
+              "Mon:2024-09",
+              "Mon:2024-10",
+              "Mon:2024-11",
+              "Mon:2024-12",
+              "Mon:2025-01",
+              "Mon:2025-02",
+              "Mon:2025-03",
+              "Mon:2025-04",
+              "Mon:2025-05",
+              "Mon:2025-06",
+              "Mon:2025-07"
+            ],
+            "beta": [
+              0.013951970402679592,
+              -0.005112498467274185,
+              2.1094237467877974e-15,
+              1.5543122344752192e-15,
+              0.05405405405405622,
+              0.18918918918919075,
+              0.9775052462880742,
+              0.13513513513513725,
+              1.887379141862766e-15,
+              1.8318679906315083e-15,
+              0.06756756756756943,
+              1.7763568394002505e-15,
+              0.043135369591502215,
+              -0.03526293454550178,
+              0.034551578635482416,
+              -0.011775192192900352,
+              0.02640778808968891,
+              0.0011817202971939889,
+              0.04701385990160367,
+              -0.043811780250422094,
+              0.003030394877645337,
+              -0.016197226697477474,
+              -0.02537110202999804,
+              -0.03886763116530467,
+              -0.007049924477299019,
+              -0.032934561682195884,
+              -0.013888555001164926,
+              -0.04993064004282832,
+              0.1064077754682089,
+              -0.022009117239346843
+            ],
+            "se_cluster_week": [
+              0.037999123815968545,
+              0.0017452183162847967,
+              9.680434967784584e-10,
+              0.0,
+              0.026969346395025504,
+              0.04671227820310879,
+              0.022732688614905218,
+              0.04077381919039665,
+              0.0,
+              4.159119975606665e-11,
+              0.0299364951377038,
+              9.589368264301796e-10,
+              0.08573259732039402,
+              0.049727337490631386,
+              0.05071923143819491,
+              0.043667794884991236,
+              0.05323406673805747,
+              0.0441612046437406,
+              0.05754268276452157,
+              0.038313494608992964,
+              0.04382268528828902,
+              0.04250779503901072,
+              0.041761537002179404,
+              0.038460076964915275,
+              0.04423173163119792,
+              0.03896999109494748,
+              0.04338945665754244,
+              0.03833152046358947,
+              0.05223772963836476,
+              0.044478868790556784
+            ],
+            "t_stat": [
+              0.36716558177103265,
+              -2.9294320484543275,
+              2.179058847880003e-06,
+              Infinity,
+              2.004277495728502,
+              4.050095530913324,
+              42.99998398109189,
+              3.3142623825379904,
+              Infinity,
+              4.404460562271481e-05,
+              2.2570299982268405,
+              1.8524232154197985e-06,
+              0.5031384903725667,
+              -0.7091257309351281,
+              0.6812322989867471,
+              -0.2696539228489306,
+              0.4960693350675342,
+              0.026759240530851002,
+              0.8170258605076798,
+              -1.1435078083464245,
+              0.06915128221170798,
+              -0.3810413285989729,
+              -0.6075231864352598,
+              -1.0105968118774484,
+              -0.1593861288561107,
+              -0.8451262306412459,
+              -0.32009054897327605,
+              -1.3026000387920087,
+              2.0369908149694975,
+              -0.4948218746970371
+            ],
+            "p_value": [
+              0.7134955108707277,
+              0.0033958205195325775,
+              0.9999982613625882,
+              0.0,
+              0.0450403431586448,
+              5.119672832409883e-05,
+              0.0,
+              0.0009188524002112786,
+              0.0,
+              0.9999648574891984,
+              0.02400620036815737,
+              0.9999985219801164,
+              0.6148669068350885,
+              0.4782464566416056,
+              0.4957245136950279,
+              0.7874265119540031,
+              0.6198454934918565,
+              0.9786517629109601,
+              0.4139136495886886,
+              0.25282781462604187,
+              0.9448692013870823,
+              0.7031725819099892,
+              0.5435037599780477,
+              0.31220944233901515,
+              0.8733646667787709,
+              0.3980403643607415,
+              0.7488996898979463,
+              0.192711344535339,
+              0.04165096245703781,
+              0.6207258619169338
+            ]
+          }
+        },
+        "m1_included_subset": {
+          "sample": "m1_included_8_etfs",
+          "n": 592,
+          "n_clusters_iso_week": 74,
+          "p_missing_unconditional": 0.02364864864864865,
+          "n_missing": 14,
+          "r2": 0.13616336078271662,
+          "target_coef": {
+            "name": "abs_r_wkend_pct",
+            "beta": -0.0013205203455000647,
+            "se_cluster_week": 0.001090442339146063,
+            "t_stat": -1.21099511463777,
+            "p_value_two_sided": 0.22589727705000362,
+            "interpretation": "Change in P(open_missing) per 1% absolute weekend BTC return, conditional on ETF FE + Month FE.",
+            "implied_bias_direction_on_M1_beta_1": "NEGLIGIBLE",
+            "implied_bias_explanation": "Coefficient is statistically indistinguishable from zero at conventional thresholds (p >= 0.10). Selection on |r_wkend| does not appear to drive M1 attrition; the inferred beta_1 is plausibly unbiased on this dimension."
+          },
+          "all_coefs": {
+            "names": [
+              "Intercept",
+              "abs_r_wkend_pct",
+              "ETF:BITB",
+              "ETF:BRRR",
+              "ETF:BTCO",
+              "ETF:EZBC",
+              "ETF:FBTC",
+              "ETF:GBTC",
+              "ETF:IBIT",
+              "Mon:2024-02",
+              "Mon:2024-03",
+              "Mon:2024-04",
+              "Mon:2024-05",
+              "Mon:2024-06",
+              "Mon:2024-07",
+              "Mon:2024-08",
+              "Mon:2024-09",
+              "Mon:2024-10",
+              "Mon:2024-11",
+              "Mon:2024-12",
+              "Mon:2025-01",
+              "Mon:2025-02",
+              "Mon:2025-03",
+              "Mon:2025-04",
+              "Mon:2025-05",
+              "Mon:2025-06",
+              "Mon:2025-07"
+            ],
+            "beta": [
+              0.04065758813137599,
+              -0.0013205203455000647,
+              -1.942890293094024e-16,
+              -1.6653345369377348e-16,
+              0.05405405405405386,
+              0.13513513513513492,
+              -5.551115123125783e-17,
+              -2.498001805406602e-16,
+              -1.6653345369377348e-16,
+              0.0202343074496959,
+              -0.05946741578291859,
+              -0.010678191908169099,
+              -0.06162792088088487,
+              -0.030373724487313458,
+              -0.05955140483845345,
+              -0.05597672258991593,
+              -0.06135723522833958,
+              0.0009107734464525175,
+              -0.06081333765778463,
+              -0.061823928180738896,
+              -0.06025329529544221,
+              -0.06021362686426324,
+              -0.05831003093627707,
+              -0.028578718732829467,
+              -0.06208080741892408,
+              0.037886926458745585,
+              -0.030847080521272052
+            ],
+            "se_cluster_week": [
+              0.04605203491707591,
+              0.001090442339146063,
+              0.0,
+              0.0,
+              0.02706795104887221,
+              0.040922895414506145,
+              0.0,
+              0.0,
+              0.0,
+              0.08443013998408895,
+              0.04689481243165163,
+              0.0544563521146527,
+              0.046836297668446346,
+              0.054204573931984086,
+              0.046909296689465765,
+              0.047241041185410275,
+              0.04683248360876535,
+              0.056473663768722246,
+              0.04686057872078695,
+              0.046822646338274876,
+              0.046874154320641244,
+              0.046907323815639425,
+              0.046974786380155745,
+              0.05449385470528266,
+              0.04682474841611182,
+              0.06352558498326895,
+              0.05473525175749154
+            ],
+            "t_stat": [
+              0.8828619235737685,
+              -1.21099511463777,
+              -Infinity,
+              -Infinity,
+              1.9969762009860745,
+              3.3021890012023167,
+              -Infinity,
+              -Infinity,
+              -Infinity,
+              0.23965739549299692,
+              -1.2681022206793406,
+              -0.19608716877853252,
+              -1.3158153814195193,
+              -0.5603535326267192,
+              -1.2695011232565905,
+              -1.1849172072694185,
+              -1.310142672357776,
+              0.016127401441181976,
+              -1.2977504614301392,
+              -1.3203851771658903,
+              -1.2854268235599806,
+              -1.2836721851990913,
+              -1.2413048664955684,
+              -0.5244392948047228,
+              -1.3258118733973345,
+              0.5964042120780794,
+              -0.5635688067708586
+            ],
+            "p_value": [
+              0.3773108783709709,
+              0.22589727705000362,
+              0.0,
+              0.0,
+              0.04582776837017999,
+              0.0009593340527911387,
+              0.0,
+              0.0,
+              0.0,
+              0.8105958659175987,
+              0.20476144860849277,
+              0.8445419391369449,
+              0.1882360153770919,
+              0.5752383199449305,
+              0.20426239017478776,
+              0.23605018323731564,
+              0.19014757496638057,
+              0.9871327531669329,
+              0.19437309749123566,
+              0.18670645000381025,
+              0.19864317278869392,
+              0.19925668064429902,
+              0.21449314761362626,
+              0.5999730317770797,
+              0.1849020191339581,
+              0.5509052272871231,
+              0.573047620664694
+            ]
+          }
+        }
+      },
+      "source_summary": "C:\\Users\\naman\\Documents\\Data\\output\\selection_bias\\20260517_170015\\summary.md",
+      "source_table": "C:\\Users\\naman\\Documents\\Data\\output\\selection_bias\\20260517_170015\\selection_bias_table.csv"
+    },
+    "per_etf_heterogeneity": {
+      "dir": "C:\\Users\\naman\\Documents\\Data\\output\\analysis_pooling\\20260517_165957"
+    }
+  }
+}

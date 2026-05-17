@@ -1,0 +1,37 @@
+{
+  "timestamp": "20260517_165957",
+  "input": "data/analysis/weekend_gap_variables_normalized.csv",
+  "output_dir": "output/analysis_pooling\\20260517_165957",
+  "pooled": {
+    "n": 689,
+    "k": 32,
+    "r2": 0.7431653572189489,
+    "main_vars": [
+      "Intercept",
+      "abs_r_wkend_pct",
+      "abs_prem_bps",
+      "te_bps"
+    ],
+    "main_table_path": "output/analysis_pooling\\20260517_165957\\pooled_main_table.csv",
+    "pooled_results_path": "output/analysis_pooling\\20260517_165957\\pooled_results.json"
+  },
+  "heterogeneity": {
+    "feasible": true,
+    "per_etf_table_path": "output/analysis_pooling\\20260517_165957\\per_etf_beta_abs_r_wkend_pct.csv",
+    "forest_plot_path": "output/analysis_pooling\\20260517_165957\\forest_plot_per_etf_beta.png",
+    "stats": {
+      "n_etfs": 10,
+      "min_obs_threshold": 30,
+      "n_total_obs_included": 689,
+      "beta_mean": 78.08685915705641,
+      "beta_median": 75.24392598152805,
+      "beta_std": 8.425509866573865,
+      "beta_min": 73.67983353539269,
+      "beta_max": 101.35589486790286
+    }
+  },
+  "interpretation_guide": {
+    "pooled": "Beta on abs_r_wkend_pct = basis points of ETF gap per 1% weekend BTC return.",
+    "per_etf": "Each beta is estimated within a ticker with month FE; CI is 95% normal approximation."
+  }
+}

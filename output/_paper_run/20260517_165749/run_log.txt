@@ -1,0 +1,88 @@
+# reproduce_all run
+start_ts: 20260517_165749
+repo: C:\Users\naman\Documents\Data
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/build_variables.py
+Outputs:
+  Variables: data\analysis\weekend_gap_variables.csv
+  Reports: output\variable_construction\20260517_055751
+# step build_variables_primary rc=0 elapsed=1.8s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/build_variables.py
+Outputs:
+  Variables: data/analysis/weekend_gap_variables_alt.csv
+  Reports: output\variable_construction\20260517_055753
+# step build_variables_alt rc=0 elapsed=1.7s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/clean_variables.py
+Outputs:
+  Cleaned (1%): data\analysis\weekend_gap_variables_cleaned.csv 
+  Cleaned (2%): data\analysis\weekend_gap_variables_cleaned_w02.csv 
+  Report: output\cleaning\20260517_165753\cleaning_report.json
+# step clean_primary rc=0 elapsed=0.2s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/clean_variables.py
+Outputs:
+  Cleaned (1%): data\analysis\weekend_gap_variables_cleaned_alt.csv 
+  Cleaned (2%): data\analysis\weekend_gap_variables_cleaned_w02_alt.csv 
+  Report: output\cleaning\20260517_165753\cleaning_report.json
+# step clean_alt rc=0 elapsed=0.1s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/normalize_variables.py
+Wrote normalized dataset to data/analysis/weekend_gap_variables_normalized.csv
+Wrote normalization report to output/normalization\20260517_165754\normalization_report.json
+# step normalize_primary rc=0 elapsed=0.4s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/normalize_variables.py
+Wrote normalized dataset to data/analysis/weekend_gap_variables_normalized_alt.csv
+Wrote normalization report to output/normalization\20260517_165754\normalization_report.json
+# step normalize_alt rc=0 elapsed=0.4s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/verify_normalization.py
+VERIFICATION: OK
+Dataset: data/analysis/weekend_gap_variables_normalized.csv
+Report:  output\normalization\20260517_165754\normalization_report.json
+Columns present: abs_gap_bps, te_bps, te_open_bps, abs_prem_bps, abs_r_wkend_pct
+Z-score params validated for: abs_gap_w01_zscore, abs_r_wkend_zscore, abs_prem_w01_zscore, te_w01_zscore, te_open_w01_zscore
+# step verify_normalization rc=0 elapsed=0.3s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/m1_gap_equation.py
+Wrote outputs to: output/models_inference\20260517_165755
+# step m1_gap_equation_with_drift rc=0 elapsed=19.5s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/m2_liquidity_stress.py
+# step m2_liquidity_stress rc=0 elapsed=71.7s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/m3_holiday_replication.py
+# step m3_holiday_replication rc=0 elapsed=16.7s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/placebo_m1_lead.py
+Wrote placebo outputs to: output/placebo_tests\20260517_165949
+
+[STDERR]
+C:\Users\naman\Documents\Data\scripts\placebo_m1_lead.py:48: FutureWarning: In a future version of pandas, parsing datetimes with mixed time zones will raise an error unless `utc=True`. Please specify `utc=True` to opt in to the new behaviour and silence this warning. To create a `Series` with mixed offsets and `object` dtype, please use `apply` and `datetime.datetime.strptime`
+  ts = pd.to_datetime(ss, errors='coerce')
+C:\Users\naman\Documents\Data\scripts\placebo_m1_lead.py:301: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df["is_consecutive_pair"] = df["date"].map(mon_map["is_consecutive"]).fillna(False)
+# step placebo_m1_lead rc=0 elapsed=14.1s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/pooling_per_etf.py
+Wrote outputs to: output/analysis_pooling\20260517_165957
+# step pooling_per_etf rc=0 elapsed=0.8s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/money_table.py
+Money Table selection: q90(|r^Wkend|_%) = 5.2004; include_ties=True; Mondays=8; ETF-dates=64
+Wrote money table outputs to: output/money_table\20260517_165958
+# step money_table rc=0 elapsed=17.9s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/selection_bias.py
+Wrote outputs to: output\selection_bias\20260517_170015
+# step selection_bias rc=0 elapsed=0.4s
+
+$ C:\Users\naman\AppData\Local\Programs\Python\Python310\python.exe scripts/diagnostics_plots.py
+Figures written:
+   output\figures\20260517_170016\gaps_ts.png
+   output\figures\20260517_170016\volume_ts.png
+# step diagnostics_plots rc=0 elapsed=0.9s
+
+# Done.

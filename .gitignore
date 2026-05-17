@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.code-workspace
+*.swp
+*~
+# Microsoft Office lock files
+~$*
+
+# Large raw inputs (vendor-licensed; regenerate with ingest_*.py scripts)
+raw/xnas/*.csv
+raw/etf/utc_1m/
+data/etf/et_1m/
+data/market/btc-usd/btc_usd_1min_ohlcv.csv
+
+# Timestamped one-off backups
+backups/
+
+# Output run directories — keep only the canonical paper run committed
+output/cleaning/
+output/etf_clean/
+output/etl/
+output/figures/
+output/models_inference/
+output/m2_liquidity_stress/
+output/m3_holiday_replication/
+output/money_table/
+output/normalization/
+output/placebo_tests/
+output/analysis_pooling/
+output/selection_bias/
+output/variable_construction/
+output/step4b_models_inference_m2/
+output/step4c_models_inference_m3/
+
+# Keep the canonical reproducibility receipt
+!output/_paper_run/
+
+# Latex build artefacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex
+paper/*.synctex.gz
+
+# Submission staging directory (the zip itself is committed)
+paper/submission_bundle/
+paper/submission_bundle/*.aux
+paper/submission_bundle/*.bbl
+paper/submission_bundle/*.blg
+paper/submission_bundle/*.log
+paper/submission_bundle/*.out
+paper/submission_bundle/*.pdf

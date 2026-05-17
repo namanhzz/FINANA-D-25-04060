@@ -1,0 +1,109 @@
+{
+  "timestamp": "20260517_165958",
+  "selection": {
+    "rule": "Top-decile by |r^{Wkend}| among Monday observations for included ETFs",
+    "q": 0.9,
+    "p90_threshold_abs_r_wkend_pct": 5.200357,
+    "include_ties": true,
+    "n_etf_dates": 64,
+    "n_mondays": 8
+  },
+  "levels": {
+    "etf_date": {
+      "included_etfs": [
+        "ARKB",
+        "BITB",
+        "BRRR",
+        "BTCO",
+        "EZBC",
+        "FBTC",
+        "GBTC",
+        "IBIT"
+      ],
+      "overpay_per_1m": {
+        "median_1m": 3230.0,
+        "p25_1m": 1140.0,
+        "p75_1m": 4960.0,
+        "ci95_low_1m": 1620.0,
+        "ci95_high_1m": 4620.0,
+        "median_10m": 32300.0,
+        "p25_10m": 11400.0,
+        "p75_10m": 49600.0,
+        "ci95_low_10m": 16200.0,
+        "ci95_high_10m": 46200.0
+      },
+      "te_per_1m_abs": {
+        "median_1m": 1020.0,
+        "p25_1m": 440.0,
+        "p75_1m": 1790.0,
+        "ci95_low_1m": 530.0,
+        "ci95_high_1m": 1530.0,
+        "median_10m": 10200.0,
+        "p25_10m": 4400.0,
+        "p75_10m": 17900.0,
+        "ci95_low_10m": 5300.0,
+        "ci95_high_10m": 15300.0
+      },
+      "te_open_per_1m_abs": {
+        "median_1m": 1940.0,
+        "p25_1m": 540.0,
+        "p75_1m": 4730.0,
+        "ci95_low_1m": 560.0,
+        "ci95_high_1m": 4790.0,
+        "median_10m": 19400.0,
+        "p25_10m": 5400.0,
+        "p75_10m": 47300.0,
+        "ci95_low_10m": 5600.0,
+        "ci95_high_10m": 47900.0
+      }
+    },
+    "event": {
+      "N_mondays": 8,
+      "overpay_per_1m": {
+        "median_1m": 4040.0,
+        "p25_1m": 2590.0,
+        "p75_1m": 4760.0,
+        "ci95_low_1m": 2720.0,
+        "ci95_high_1m": 4740.0,
+        "median_10m": 40400.0,
+        "p25_10m": 25900.0,
+        "p75_10m": 47600.0,
+        "ci95_low_10m": 27200.0,
+        "ci95_high_10m": 47400.0
+      },
+      "te_per_1m_abs": {
+        "median_1m": 1100.0,
+        "p25_1m": 740.0,
+        "p75_1m": 1810.0,
+        "ci95_low_1m": 790.0,
+        "ci95_high_1m": 1770.0,
+        "median_10m": 11000.0,
+        "p25_10m": 7400.0,
+        "p75_10m": 18100.0,
+        "ci95_low_10m": 7900.0,
+        "ci95_high_10m": 17700.0
+      },
+      "te_open_per_1m_abs": {
+        "median_1m": 1950.0,
+        "p25_1m": 1430.0,
+        "p75_1m": 4510.0,
+        "ci95_low_1m": 1270.0,
+        "ci95_high_1m": 4240.0,
+        "median_10m": 19500.0,
+        "p25_10m": 14300.0,
+        "p75_10m": 45100.0,
+        "ci95_low_10m": 12700.0,
+        "ci95_high_10m": 42400.0
+      }
+    }
+  },
+  "bootstrap": {
+    "B": 2000,
+    "block": "date",
+    "ci": "percentile 2.5-97.5"
+  },
+  "top5_cases_csv": "output/money_table\\20260517_165958\\top5_cases.csv",
+  "summary_csv": "output/money_table\\20260517_165958\\summary.csv",
+  "vol_dollar_deciles_json": "output/money_table\\20260517_165958\\vol_dollar_deciles.json",
+  "disclaimer": "Dollar figures represent lower bounds as quote-level bid-ask spreads are not observed. Per-$1M normalization follows standard execution-cost reporting practices when AUM/SoS data are unavailable. Costs scale approximately linearly with investment size."
+}

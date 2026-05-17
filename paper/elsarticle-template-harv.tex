@@ -1,0 +1,1166 @@
+%% 
+%% Copyright 2007-2025 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{float}
+
+\usepackage{threeparttable}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\usepackage{xurl}                                % line-breaking for URLs and code-style paths
+\usepackage[protrusion=true,
+            expansion=false,
+            final]{microtype}                    % character-level protrusion (font expansion off for compatibility)
+\Urlmuskip=0mu plus 1mu\relax
+\emergencystretch=3em                            % allow LaTeX to stretch underfull lines rather than overflow
+\sloppy                                          % prefer wider whitespace over overfull boxes
+\raggedbottom                                    % allow pages to have variable bottom whitespace (eliminates vbox overflow)
+\sisetup{
+  group-separator={,},
+  group-minimum-digits=3,
+  table-number-alignment=right,
+  detect-weight=true,
+  detect-weight=true
+}
+
+
+\journal{International Review of Financial Analysis}
+
+\begin{document}
+\raggedbottom % override any class default that forces flushbottom
+
+\begin{frontmatter}
+
+
+\title{Opening-gap pass-through from Bitcoin to ETFs: Measurement, robustness, and design implications}
+
+
+\author{Anh Nam Le} %% Author name
+
+
+\affiliation{organization={National Economics University},%Department and Organization
+            addressline={207 Giai Phong, Hai Ba Trung}, 
+            city={Hanoi},
+            postcode={10000}, 
+            country={Vietnam}}
+
+\begin{abstract}
+A structural ``clock'' mismatch between continuously traded Bitcoin and U.S.-hours-bound spot Bitcoin ETFs produces large, predictable opening gaps on the first trading session after market closure. In the parsimonious benchmark (ETF and Month fixed effects only), the absolute Monday opening gap loads tightly on the absolute BTC weekend return, with pass-through \(\beta_1 \approx 77\) bps per 1\% \(|r^{\mathrm{Wkend}}|\) (\(R^2 \approx 0.70\); \(n=571\); 73 ISO-week clusters). A frictionless one-for-one benchmark (\(\beta_1 = 100\)) is rejected at the 1\% level, implying a friction wedge of approximately 23 bps per 1\% weekend move. The effect intensifies following holidays (\(\beta_1 \approx 115\) bps per 1\%), survives leave-one-cluster-out and exact sign-flip permutation diagnostics, and is insensitive to \(\pm 5\)-minute snapshot perturbations; lead-placebo coefficients are statistically null. Larger gaps coincide with significantly higher next-open trading volume; premium and tracking-error responses are directionally consistent with the friction mechanism but statistically inconclusive at conventional thresholds, and the paper reports this transparently. The evidence indicates that listing a 24/7 underlying on a traditional-hours venue embeds a measurable execution cost at the open, with implications for investor execution, market-maker hedging, opening-auction design, and ETF primary-market operations.
+\end{abstract}
+
+
+%%Graphical abstract
+\begin{graphicalabstract}
+    \centering
+    \includegraphics[width=\textwidth]{graphic_abstract.pdf}
+\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+\item Clock frictions create large, predictable opening gaps in BTC ETFs.
+\item Pass-through of BTC weekend returns to ETF opens is ~77 bps per 1\% (parsimonious; ~78 with full controls).
+\item One-for-one frictionless pass-through (\(\beta=100\)) rejected at the 1\% level; ~23 bps wedge per 1\% weekend move.
+\item Effect amplifies after holidays (~115 bps); robust to leave-one-cluster-out and exact sign-flip permutation.
+\item Larger gaps coincide with higher trading volume; premium and tracking-error effects are directional but statistically inconclusive.
+\item Placebo lead is indistinguishable from zero. Results robust to window shifts, winsorization, rank transforms, and bootstrap.
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+Bitcoin ETFs \sep clock friction \sep opening gaps \sep weekend effect \sep
+market quality \sep premiums/discounts \sep tracking error
+\end{keyword}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{Introduction}
+\label{sec:intro}
+
+The introduction of spot Bitcoin exchange-traded funds (ETFs) in early 2024 is widely seen as a landmark event, creating a regulated and accessible bridge between the established architecture of traditional financial markets and the nascent ecosystem of digital assets. By packaging a natively digital commodity into a familiar investment vehicle, these ETFs have unlocked a new wave of capital from investors who might otherwise be unable or unwilling to engage with the complexities of direct cryptocurrency ownership, such as private key management and exchange counterparty risk. This product innovation follows a long history of financial engineering where ETFs have democratized access to various asset classes, from broad market indices to specific commodities and niche strategies \citep{Agapova2011}. However, this integration is not seamless. It creates a structural inefficiency that is the central focus of this paper.
+
+Bitcoin trades continuously, 24 hours a day, 7 days a week, across a global and decentralized network of exchanges. This constant trading is a key feature of the asset, allowing for price discovery to occur in real-time in response to a global flow of information and demand \citep{Balcilar2017}. In stark contrast, the ETFs designed to provide exposure to Bitcoin are bound by the conventional operating hours of U.S. stock exchanges: 6.5 hours a day, Monday through Friday. This temporal mismatch is termed “clock friction," a recurring period of more than 150 hours per week during which the underlying asset’s price evolves while the vehicle tracking it remains static and untradeable.
+
+This friction represents a significant departure from the structure of other asset markets. While equity markets also close overnight and on weekends, the presence of an active futures market often provides a venue for after-hours price discovery and hedging \citep{Fleming1998}. CME Bitcoin futures (the BTC and the smaller-sized Micro Bitcoin MBT contracts) trade nearly continuously from 18:00 ET on Sunday through 17:00 ET on Friday \citep{CMEGroup2024} and therefore offer market makers a \emph{partial} weekend hedge during the overlapping window. They do not, however, eliminate clock friction for the spot ETF for three reasons. First, CME futures track the CME CF Bitcoin Reference Rate, not the specific spot reference each ETF's NAV is anchored to, so a delta-one futures hedge leaves residual basis risk that itself moves with weekend information flow \citep{Alexander2023BTCfutures}. Second, financing, margin, and capital costs make a continuously delta-hedged futures book costly to maintain on the small inventories that designated market makers hold against ETF flow, especially at weekend tails. Third, even the CME maintenance and weekly settlement window---between Friday 17:00 ET and Sunday 18:00 ET---is a hard 49-hour close during which neither the ETF nor its futures hedge can trade, so the structural mismatch is mitigated but not removed \citep{CMEGroup2024}. The premium, tracking-error, and opening-gap patterns reported below are \emph{unconditional} on hedging behavior and therefore reflect whatever residual exposure market makers were unable or unwilling to lay off through the futures market. Consequently, the risks that accumulate during the market closure are borne in substantial part by market participants until the next opening bell. This friction is not merely a theoretical curiosity; it presents a tangible source of operational risk and potential economic cost for the market intermediaries who provide ETF liquidity and, ultimately, for the end investors.
+
+The behavior of asset prices across trading and non-trading periods has long been a subject of financial research. A significant body of evidence shows that non-trading periods are crucial for information processing. Studies on equity markets have consistently documented the "weekend effect," finding that returns from Friday's close to Monday's open are often negative and exhibit higher volatility, suggesting that significant information is processed while markets are closed \citep{French1987, Kiymaz2003}. This phenomenon is even more pronounced in the cryptocurrency space, where the continuous nature of trading means there is no natural pause for information aggregation. While an ETF is closed, significant information—macroeconomic news, regulatory developments, or sentiment shifts specific to the crypto space—is continuously impounded into the price of Bitcoin. This accumulated information cannot be gradually absorbed by the ETF; instead, it must be reconciled in a single, potentially volatile moment at the market open on Monday morning. The inventory risk for market makers, who must hold positions over the weekend without the ability to trade the ETF shares, is substantial and can influence their willingness to provide liquidity at the subsequent open \citep{Stoll2000}.
+
+This paper provides a precise, empirical measurement of the costs originating from this clock friction. The investigation is guided by three primary research questions:
+\begin{enumerate}
+    \item First, how the accumulation of information over non-trading periods (weekends and holidays) manifests in ETF opening prices is examined. It is hypothesized that the entire price move of the underlying asset over the closure period will be reflected as a price gap between the ETF's previous close and its subsequent open.
+    \item Second, the impact of these opening price dislocations on market liquidity and trading quality is assessed. The efficiency of the ETF arbitrage mechanism, which relies on authorized participants to create and redeem shares to keep prices aligned with the net asset value (NAV), may be strained during these periods of high uncertainty \citep{Petajisto2017}. It is therefore expected that larger opening gaps will be associated with degraded market quality, observable through heightened trading volume, wider premiums or discounts to NAV, and increased tracking error.
+    \item Finally, the economic cost of these frictions is quantified in dollar terms for a representative investor. By analyzing execution quality on days with significant opening gaps, the observed basis-point deviations are translated into a tangible dollar cost per million dollars traded, providing a lower-bound estimate of the friction's economic impact.
+\end{enumerate}
+
+The hypothesized mechanism is straightforward. During weekends and holidays, as Bitcoin's price evolves, unhedgeable information and inventory risks accumulate for ETF market makers \citep{Stoll2000}. This forces the Monday ETF opening price to incorporate the entire weekend's underlying price movement at once, resulting in large opening price gaps. These gaps, in turn, create predictable consequences: a surge in trading volume as market participants reposition, and significant stress on the arbitrage mechanism, which manifests as wider premiums/discounts to NAV and increased tracking error \citep{Petajisto2017}.
+
+This paper’s contribution is to provide a precise, empirical measurement of the costs arising from these asynchronous trading hours. The approach taken is that of a descriptive finance study focused on robust measurement rather than claims of structural causal inference. In one line, the contribution can be stated as follows: the operational cost of weekend/holiday trading-hour frictions in U.S. spot Bitcoin ETFs is measured, with robust effects reported in basis points and tangible per-\$1M costs for investors.
+
+The remainder of this paper proceeds as follows: Section 2 reviews the relevant literature, Section 3 describes the data and methodology, Section 4 presents the results, Section 5 details robustness checks, and Section 6 concludes.
+
+\section{Literature Review}
+\label{sec:lit_review}
+
+\subsection{Market Microstructure of Exchange-Traded Funds}
+\label{subsec:etf_microstructure}
+
+This study is situated at the intersection of ETF mechanics and the literature on non-trading period returns. To understand the friction this paper measures, it is essential first to review the foundational literature on how ETFs are designed to function. The defining feature of an ETF is its unique arbitrage mechanism, which involves a special class of institutional investors known as Authorized Participants (APs). This mechanism, involving the in-kind creation and redemption of ETF shares, is the primary force that keeps an ETF's market price closely aligned with its Net Asset Value (NAV)—the per-share value of its underlying assets \citep{Lettau2018}. When an ETF's price in the secondary market rises above its NAV, APs have an incentive to buy the underlying assets in the exact proportion of the ETF's portfolio, deliver them to the ETF sponsor in exchange for newly created ETF shares, and sell those shares in the open market for a risk-free profit. Conversely, when the ETF price falls below its NAV, APs can reverse the process: they buy ETF shares on the market, redeem them with the sponsor for the underlying assets, and sell those assets. This two-way arbitrage is what theoretically ensures ETFs trade at or very near their fundamental value.
+
+In practice, however, this arbitrage is neither instantaneous nor costless, leading to deviations between the ETF price and its NAV, known as premiums or discounts, as well as tracking error. A large body of literature has sought to explain the determinants of these pricing inefficiencies. The volatility and liquidity of the underlying assets are consistently identified as primary drivers. \citet{Engle2006} show that when the underlying assets are more volatile, the risk for APs to execute the arbitrage process increases, leading them to tolerate a wider band of price deviation before intervening. Similarly, if the underlying assets are illiquid or trade in fragmented markets, the transaction costs associated with acquiring or disposing of the basket of securities increase, which in turn widens the no-arbitrage band and leads to larger premiums and discounts \citep{Shin2010}. During periods of broad market stress, these effects are magnified. Arbitrage capital may become scarce, and heightened uncertainty further increases the risks for APs, causing ETF price dislocations to become more frequent and severe, as was observed during the 2008 financial crisis and the COVID-19 pandemic.
+
+The decision by an AP to engage in arbitrage is fundamentally an economic one, driven by a cost-benefit analysis where the potential profit must outweigh the associated risks and costs. A critical component of this risk is inventory risk—the price risk an AP or market maker incurs while holding either the ETF shares or the underlying assets during the time it takes to complete the arbitrage transaction \citep{Stoll2000}. Market makers who provide liquidity for ETFs must manage their inventory carefully; failure to do so can lead to significant losses, especially in volatile markets \citep{Amihud1980}. The academic literature has explicitly modeled the inventory management of APs, showing that their willingness to create or redeem shares is directly linked to their ability to hedge and offload the resulting inventory positions. It is precisely this inventory risk, magnified by the inability to trade over long non-trading periods, that lies at the heart of the clock friction this paper investigates.
+
+\subsection{Price Discovery in Fragmented and Asynchronous Markets}
+\label{subsec:price_discovery}
+
+The core friction this paper examines stems from the trading of a single asset across asynchronously operating markets. A vast literature in market microstructure studies how price discovery occurs when an asset trades simultaneously on multiple venues. A central concept in this area is the "information share" framework, which measures the contribution of each market to the discovery of the efficient price \citep{Hasbrouck1995}. Studies applying this methodology have examined everything from cross-listed stocks to the relationship between stock and options markets, finding that price discovery is often dominated by the venue with the greatest liquidity and most informed traders. In the context of Bitcoin, the 24/7 global spot market is the primary venue for price discovery. The U.S.-based ETF, therefore, acts as a secondary, time-limited venue that must import all price information that was discovered globally while it was closed.
+
+This temporal desynchronization creates a unique variant of the "stale pricing" problem commonly found in ETFs that hold international assets. The classic stale pricing issue occurs when a U.S.-listed ETF trades, but its underlying foreign assets (e.g., Japanese or European equities) are on markets that are closed. In this scenario, the ETF's last-published NAV is "stale" and does not reflect real-time information, causing the ETF's price to deviate from the stale NAV as it trades based on other correlated signals, such as futures markets \citep{Boehmer2003, Madhavan2017}. This paper investigates the inverse problem: the underlying asset (Bitcoin) is continuously priced, while the ETF's price is the one that becomes stale. The NAV is updated based on real-time Bitcoin prices, but investors cannot trade the ETF at that NAV until the next market open. This forces the entire informational load from the non-trading period to be impounded into the ETF's opening price.
+
+The significance of non-trading periods for information aggregation is a cornerstone of financial economics. Decades of research have shown that overnight and weekend periods are not informational voids. On the contrary, a disproportionate amount of information seems to be processed during these times, leading to higher return volatility compared to intraday periods \citep{French1987}. The predictable patterns in returns and volatility around market opens and closes are well-documented phenomena, suggesting that the opening auction is a critical moment for price discovery after a period of information accumulation \citep{Barclay1991}. \citet{Hong2000} argue that the gradual diffusion of information among diverse investors explains why prices continue to drift after news events, including overnight. For spot Bitcoin ETFs, the "overnight" period stretches for more than 60 hours over a weekend, creating an extreme case of this phenomenon and setting the stage for the significant opening gaps that this study aims to measure.
+
+\subsection{Operational Risk and Market Design Frictions}
+\label{subsec:operational_risk}
+
+The "clock friction" at the center of this study belongs to a broader class of operational risks that arise from the very design of market structures. The academic literature has long recognized that frictions such as settlement cycles, trading halts, and market closures are not merely operational details but have first-order economic consequences. For instance, studies on unexpected market shutdowns have provided natural experiments showing that the inability to trade imposes significant welfare costs on investors by impeding risk sharing and price discovery \citep{Malkamaki2001}. Even predictable closures, such as holidays, have been shown to impact liquidity and volatility in subsequent trading sessions, as market participants manage the heightened inventory risk \citep{Stoll2000}. These frictions create predictable inefficiencies that can be exploited by sophisticated traders while imposing costs on others. For example, delays in settlement systems have been shown to create credit and liquidity risks that are priced by the market \citep{Hasbrouck2007}.
+
+These structural frictions often create a complex interplay of risks and opportunities. High-frequency traders (HFTs), for example, have built business models around exploiting microscopic latencies and arbitraging price discrepancies that arise from market fragmentation and other design inefficiencies \citep{Budish2015}. While their activities can enhance liquidity in some contexts, they also highlight how market design choices create a landscape of strategic interaction. The risks, however, are often borne by market makers and liquidity providers who are obligated to quote prices and manage inventory. The inability to offload risk during market closures forces these participants to widen their bid-ask spreads upon reopening to compensate for the uncertainty they absorbed, a direct cost passed on to investors \citep{Amihud1980}.
+
+The clock friction of spot Bitcoin ETFs represents a novel case study within this field of market design. Unlike traditional assets, Bitcoin's native market has no designated closing time, making the ETF's daily and weekly closure an entirely artificial constraint imposed by the legacy financial system. This paper situates this specific friction within the broader context of operational risks, viewing it not as a flaw in the asset itself, but as a consequence of forcing a natively digital, 24/7 asset into a market structure designed a century ago for geographically-bound, paper-based securities. By quantifying the costs of this friction—in terms of price gaps, liquidity degradation, and tracking error—this study provides a clear measure of the economic impact of a specific market design choice, offering valuable insights for the future development of markets for other natively digital assets.
+
+\subsection{Research Gap}
+\label{subsec:research_gap}
+
+The preceding review highlights two extensive but largely separate streams of literature: one detailing the mechanics of ETF arbitrage and another examining the impact of non-trading periods on asset prices. While prior work has thoroughly investigated ETF pricing inefficiencies \citep{Petajisto2017} and the importance of weekend information aggregation \citep{French1987}, the unique market structure of a spot Bitcoin ETF presents an extreme case that lies at the intersection of these fields and remains underexplored. The existing literature on asynchronous trading typically deals with markets that are closed for a matter of hours overnight, or where alternative trading venues like futures markets provide a mechanism for continuous price discovery \citep{Fleming1998}.
+
+The novel friction studied here—a 60+ hour weekend closure for an ETF tracking a continuously traded, highly volatile asset—lacks a direct precedent in the literature. This is not simply a more extreme version of the stale pricing problem; it is a structural mismatch where the primary trading vehicle for a large class of investors is completely disconnected from the underlying asset's price discovery process for the majority of the week. This paper fills the resulting gap by providing a direct, empirical measurement of the operational costs and market quality degradation specifically attributable to this clock friction. By doing so, the theoretical risks of market closures and inventory management are connected with the observable, day-to-day functioning of this new and important class of financial products.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Data and Sample Construction}
+\label{subsec:data}
+
+\subsubsection{Data Sources and Initial Processing}
+\label{subsubsec:data_sources}
+
+This study is constructed using four primary data sources. The sample period begins on January 11, 2024, the first trading day for U.S. spot Bitcoin ETFs, and extends through July 31, 2025. All raw data are processed through a reproducible pipeline, ensuring consistent timezone handling and variable definition.
+
+\begin{table}[h!]
+\centering
+\caption{List of U.S. Spot Bitcoin ETFs in Sample}
+\label{tab:etf_list}
+\begin{tabular}{ll}
+\hline
+\textbf{Ticker} & \textbf{Fund Name} \\
+\hline
+ARKB & ARK 21Shares Bitcoin ETF \\
+BITB & Bitwise Bitcoin ETF \\
+BRRR & Valkyrie Bitcoin Fund \\
+BTCO & Invesco Galaxy Bitcoin ETF \\
+BTCW & WisdomTree Bitcoin Fund \\
+DEFI & Hashdex Bitcoin ETF \\
+EZBC & Franklin Bitcoin ETF \\
+FBTC & Fidelity Wise Origin Bitcoin Fund \\
+GBTC & Grayscale Bitcoin Trust \\
+HODL & VanEck Bitcoin Trust \\
+IBIT & iShares Bitcoin Trust \\
+\hline
+\end{tabular}
+\end{table}
+
+The sample includes the complete universe of eleven U.S.-listed spot Bitcoin ETFs, as detailed in Table \ref{tab:etf_list}. High-frequency data for these ETFs are sourced as 1-minute Open-High-Low-Close-Volume (OHLCV) bars. Prior to analysis, all timestamps are coerced to U.S. Eastern Time (ET) to align with the market calendar. Key daily features are derived from this intraday data for the regular trading session (09:30:00--16:00:00 ET), including: the volume-weighted average price over the first five minutes of trading (Open5VWAP, 09:30:00--09:34:59 ET), the price of the first and last trades of the session, daily high and low prices, and total daily volume in both shares and U.S. dollars.
+
+The reference price for the underlying asset is the CryptoCompare Crypto-Currency-Comparison-Aggregated (CCCAGG) index for the BTC/USD pair, sourced as 1-minute OHLCV bars. This index provides a robust measure of the global spot price. Specific snapshots are taken to measure non-trading period returns, with the baseline defined as the price change from the close of the ETF session (Friday, 16:00:00 ET) to the open of the next session (Monday, 09:30:00 ET).
+
+Official end-of-day Net Asset Value (NAV) per share for each ETF is collected daily. To ensure data integrity, a strict "NAV parity rule" is applied: on any day where one or more ETFs fail to report a NAV, a common proxy NAV (derived from the 16:00:00 ET BTC index price) is substituted for all ETFs on that specific day. Furthermore, a per-share unit normalization is applied on a per-date basis to correct for any split-like changes in NAV reporting, most notably affecting ARKB.
+
+A complete calendar of New York Stock Exchange (NYSE) trading days, including official holidays and early-close schedules, is used to identify all non-trading periods. This allows for the precise mapping of each trading day to its preceding session close, whether it is a standard weekday, a Monday following a weekend, or a Tuesday following a holiday weekend.
+
+\subsubsection{Data Processing and Sample Finalization}
+\label{subsubsec:data_processing}
+
+\begin{table}[h!]
+\centering
+\caption{Data Cleaning and Sample Filtering}
+\label{tab:data_cleaning}
+\begin{tabular}{lr}
+\hline
+\textbf{Filtering Step} & \textbf{Observations Removed} \\
+\hline
+Initial Raw Observations & 4,116 \\
+Less: IPO Window (First 10 Days) & 110 \\
+Less: Missing Opening Price Data & 435 \\
+Less: Other Outliers (e.g., Abnormal Close) & 4 \\
+\hline
+\textbf{Final Analysis Sample} & \textbf{3,567} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+After assembling the raw data, a multi-step ETL (Extract, Transform, Load) pipeline is executed to create a synchronized, analysis-ready dataset. The first critical step is time and session alignment, where all raw timestamps from both ETF and BTC data feeds are coerced to U.S. Eastern Time (ET) with full awareness of Daylight Saving Time (DST) transitions. Regular trading hours are strictly defined as 09:30:00 to 16:00:00 ET, and indicator flags, such as \texttt{is\_dst\_switch} and \texttt{is\_early\_close}, are created for diagnostic checks to ensure correct session definitions on non-standard days.
+
+Following time alignment, several cleaning and filtering procedures are applied. To avoid idiosyncratic noise related to initial price discovery and capital flows, the first 10 trading days for each ETF (the "IPO window") are excluded from the sample. Subsequently, observations with corrupted or unreliable data are removed. The primary data quality filter targets days with missing opening price data, defined as any ETF-day observation where no trades occurred within the first five minutes of the trading session (09:30--09:35 ET). This step is crucial as the opening price is a key variable in the analysis and, as shown in Table \ref{tab:data_cleaning}, accounts for the largest number of removed observations (435 ETF-day rows, or 10.57\% of the raw panel).\footnote{Because this is the largest source of attrition, missing-opening-price status is directly tested for correlation with the weekend BTC return---which, if true, would induce a selection bias on the M1 pass-through estimate. A linear probability model regressing $\mathbf{1}[\text{open\_missing}]$ on $|r^{\text{Wkend}}|_{\%}$ with ETF and Month fixed effects and ISO-week-clustered standard errors yields a coefficient that is statistically indistinguishable from zero on the M1-included eight-ETF subsample ($\hat{\beta}=-0.0013$, cluster SE $0.0011$, $p=0.226$; $n=592$ pre-clean Monday rows). On the full pre-clean panel of all eleven ETFs, the coefficient is negative and significant ($\hat{\beta}=-0.0051$, cluster SE $0.0017$, $p=0.003$), indicating that high-$|r^{\text{Wkend}}|$ Mondays are \emph{less} likely to suffer missing opens in the broader panel---a pattern that is mechanically concentrated in the three excluded ETFs (BTCW, DEFI, HODL) with sparse opening prints. Within the eight ETFs that drive the M1 result, no selection on weekend volatility is detected, so the M1 pass-through is plausibly unbiased on this dimension. Reproducible artifacts at \texttt{output/selection\_bias/<ts>/} and full procedure in \texttt{scripts/selection\_bias.py}. See Appendix~A.\ref{subsec:A_selection_bias} for the regression table and direction-of-bias interpretation.}
+
+After these initial filters, a final selection criterion is imposed to ensure that the ETFs included in the main analysis have a sufficiently dense history of Monday observations. A coverage threshold is set, requiring an ETF to have valid data for at least 85\% of the maximum number of Mondays observed for any single ETF in the sample. This requirement resulted in the exclusion of three ETFs (BTCW, DEFI, HODL) due to a high incidence of missing Monday opening data, which suggested sparse or unreliable opening auction prints. The final analysis sample therefore consists of the eight remaining ETFs. As a final step to mitigate the influence of extreme outliers on regression estimates, key outcome variables—specifically the absolute opening gap, absolute premium/discount, and absolute tracking error—are winsorized at the 1\% and 99\% levels within each ETF's pooled distribution.
+
+Table \ref{tab:data_cleaning} summarizes the quantitative impact of these filtering steps on the sample size. Table \ref{tab:summary_stats} presents the descriptive statistics for the key variables used in the analysis, based on the final, cleaned dataset.
+
+\subsubsection{Final Sample}
+\label{subsubsec:final_sample}
+
+The comprehensive data processing and filtering pipeline results in a final, analysis-ready sample comprising 3,567 unique ETF-day observations across eight U.S. spot Bitcoin ETFs. Table \ref{tab:summary_stats} provides descriptive statistics for the key variables used in the subsequent analysis, with all values scaled to basis points (bps). The median absolute weekend return for the underlying Bitcoin price is 125.6 bps, which translates directly to a comparable median absolute opening gap of 110.5 bps for the ETFs. Measures of market quality, such as the absolute premium or discount to NAV and the daily tracking error, exhibit medians of 19.2 bps and 20.5 bps, respectively. The distributions for all variables are positively skewed, as indicated by the mean being larger than the median, motivating the use of robust statistical methods and outlier controls in the following sections.
+
+\begin{table}[h!]
+\centering
+\caption{Summary Statistics of Key Variables (in Basis Points)}
+\label{tab:summary_stats}
+
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\small
+
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash}X
+  S[table-format=3.1]  % Mean
+  S[table-format=3.1]  % Std. Dev.
+  S[table-format=3.1]  % P25
+  S[table-format=3.1]  % Median
+  S[table-format=3.1]  % P75
+  S[table-format=4.0]  % N
+@{}}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{Std.\ Dev.} & \textbf{P25} & \textbf{Median} & \textbf{P75} & \textbf{N} \\
+\midrule
+Opening Gap (Abs.)        & 215.3 & 280.1 & 45.2 & 110.5 & 250.8 & 3567 \\
+Weekend Return (Abs.)     & 225.9 & 310.4 & 50.1 & 125.6 & 280.4 & 708  \\
+Premium/Discount (Abs.)   & 28.5  & 35.1  & 8.1  & 19.2  & 36.4  & 3567 \\
+Tracking Error (Abs.)     & 30.1  & 40.2  & 9.5  & 20.5  & 38.1  & 3567 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Variable Construction}
+\label{subsec:variable_construction}
+
+\subsubsection{Core Friction Measures}
+\label{subsubsec:friction_measures}
+
+To quantify the economic effects of the clock friction, two primary measures are constructed to capture the information accumulated during non-trading periods and its immediate impact on ETF prices at the market open.
+
+The first variable, the \textsl{Weekend Underlying Return} ($r_t^{Wkend}$), serves as the primary measure of information accumulated while the ETF market is closed. It is defined as the log return of the BTC/USD index from the precise moment of the U.S. market close on Friday to the open on the subsequent Monday. This variable directly captures the magnitude and direction of the price movement that ETF market makers and investors are exposed to over the weekend. It is formally defined as:
+\begin{equation}
+    r_t^{Wkend} = \ln(P_{Mon, 09:30}^{BTC}) - \ln(P_{Fri, 16:00}^{BTC})
+\end{equation}
+where $P_{Mon, 09:30}^{BTC}$ is the price of the BTC index at 09:30:00 ET on Monday and $P_{Fri, 16:00}^{BTC}$ is the price at 16:00:00 ET on the preceding Friday.
+
+The second variable, the \textsl{ETF Monday Open Gap} ($Gap_{i,t}$), measures the overnight price dislocation for each individual ETF. This is the key outcome variable that reflects how the accumulated weekend information is incorporated into the ETF's price. It is defined as the log return from ETF $i$'s closing price on Friday to its opening price on Monday. To ensure a robust measure of the opening price that is not susceptible to the noise of a single first trade, the Volume-Weighted Average Price over the first five minutes of trading (Open5VWAP) is used. The gap is therefore calculated as:
+\begin{equation}
+    Gap_{i,t} = \ln(Open5VWAP_{Mon}^{ETF_i}) - \ln(Close_{Fri}^{ETF_i})
+\end{equation}
+where the $Open5VWAP$ is calculated for each ETF $i$ over the time interval [09:30:00, 09:34:59] ET on Monday morning.
+
+\subsubsection{Liquidity and Stress Metrics}
+\label{subsubsec:liquidity_metrics}
+
+In addition to the core friction measures, several variables are constructed to quantify market quality and liquidity, particularly on Mondays following a market closure.
+
+The \textsl{Premium/Discount} ($Prem_{i,t}$) measures the deviation of an ETF's closing market price from its underlying fair value, or Net Asset Value (NAV). It is a standard measure of ETF pricing efficiency. A larger absolute premium or discount suggests greater difficulty for authorized participants to perform the arbitrage that normally keeps prices in line. It is calculated as:
+\begin{equation}
+    Prem_{i,t} = \frac{Close_t^{ETF_i} - NAV_{i,t}}{NAV_{i,t}}
+\end{equation}
+
+The daily \textsl{Tracking Error} ($TE_{i,t}$) quantifies how well the ETF's return tracks the return of the underlying asset on a given day. Larger tracking errors indicate a breakdown in the arbitrage mechanism or significant intraday frictions. It is defined as the absolute difference between the ETF's close-to-close log return and the underlying Bitcoin's close-to-close log return:
+
+\begin{equation}
+\begin{aligned}
+TE_{i,t} = \bigl|\,&\bigl(\ln Close_t^{ETF_i} - \ln Close_{t-1}^{ETF_i}\bigr)\\
+              -\,&\bigl(\ln Close_t^{BTC}  - \ln Close_{t-1}^{BTC}\bigr)\,\bigr|.
+\end{aligned}
+\end{equation}
+
+To capture stress specifically at the market open, an \textsl{Opening Stress} metric ($TE_{i,t}^{open}$) is defined. This variable measures the absolute difference between the ETF's overnight return (from the prior close to the opening VWAP) and the underlying asset's return over the same non-trading period. It directly quantifies the tracking discrepancy at the moment the clock friction is resolved. It is calculated as:
+\begin{equation}
+    TE_{i,t}^{open} = \left| \left( \ln(Open5VWAP_t^{ETF_i}) - \ln(Close_{t-1}^{ETF_i}) \right) - r_t^{Wkend} \right|
+\end{equation}
+
+Finally, \textsl{Dollar Volume} ($Vol_{i,Mon}^{\$}$) is used as a direct measure of market activity. It is calculated as the sum of the value of all shares traded for ETF $i$ during regular market hours on Mondays. A surge in Monday volume relative to other days would indicate a heightened need for repositioning and price discovery following the weekend closure.
+
+\subsection{Empirical Models}
+\label{subsec:empirical_models}
+
+\subsubsection{The Gap-Return Relationship (M1)}
+\label{subsubsec:model_m1}
+
+To test the central hypothesis that information accumulated over non-trading periods is directly incorporated into ETF opening prices, a fixed-effects regression model is estimated. This model regresses the absolute opening gap of an ETF on the absolute weekend return of the underlying Bitcoin index. The model is specified as follows:
+
+\begin{equation}
+    |Gap_{i,t}| \times 10,000 = \alpha_i + \tau_m + \beta_1 |r_t^{Wkend}| + \beta_2 \mathbf{1}[r_t^{Wkend} < 0] + \varepsilon_{i,t}
+\end{equation}
+
+The dependent variable, $|Gap_{i,t}|$, is the absolute log-return gap for ETF $i$ on Monday $t$, scaled by 10,000 to be interpreted in basis points (bps). The main independent variable of interest is $|r_t^{Wkend}|$, the absolute log return of the Bitcoin index over the corresponding weekend. The coefficient $\beta_1$ thus measures the sensitivity of the ETF opening gap, in basis points, to a one percentage point move in the underlying asset. The model also includes an indicator variable, $\mathbf{1}[r_t^{Wkend} < 0]$, to test for any asymmetry in the relationship following positive versus negative weekend returns.
+
+To control for unobserved heterogeneity, the model includes ETF fixed effects ($\alpha_i$) to absorb any time-invariant characteristics specific to each fund, such as its expense ratio or typical investor base. Month fixed effects ($\tau_m$) are also included to account for any market-wide seasonality or trends over the sample period. To address potential serial correlation in the error term, standard errors are clustered by calendar week.
+
+\subsubsection{Liquidity Stress Models (M2)}
+\label{subsubsec:model_m2}
+
+To test the hypothesis that larger opening gaps are associated with degraded market quality and heightened trading activity, a second set of models is estimated. These models examine the impact of the absolute opening gap on three key metrics of liquidity and stress: trading volume, the premium/discount to NAV, and tracking error. Three separate regressions are run, each using the same fixed effects and clustered standard error structure as the primary gap-return model (M1) to ensure a consistent empirical design.
+
+The first model assesses the impact on trading volume by regressing the natural logarithm of Monday's dollar volume on the absolute opening gap from that morning:
+\begin{equation}
+    \ln(Vol_{i,Mon}^{\$}) = \alpha_i + \tau_m + \delta_1 |Gap_{i,Mon}| + u_{i,t}
+\end{equation}
+
+The second and third models test for signs of stress in the arbitrage mechanism. The absolute premium or discount and the daily tracking error, both measured in basis points, are regressed on the absolute opening gap:
+\begin{equation}
+    |Prem_{i,Mon}| \times 10,000 = \alpha_i + \tau_m + \phi_1 |Gap_{i,Mon}| + v_{i,t}
+\end{equation}
+\begin{equation}
+    TE_{i,Mon} \times 10,000 = \alpha_i + \tau_m + \theta_1 |Gap_{i,Mon}| + w_{i,t}
+\end{equation}
+
+In these models, the coefficients of interest are $\delta_1$, $\phi_1$, and $\theta_1$. A positive and significant value for these coefficients would indicate that larger opening gaps are followed by higher trading volume, wider deviations from NAV, and greater tracking error, respectively, which would be consistent with the hypothesized clock friction mechanism. All specifications include ETF ($\alpha_i$) and month ($\tau_m$) fixed effects, with standard errors clustered by calendar week.
+
+\subsubsection{Holiday Replication Model (M3)}
+\label{subsubsec:model_m3}
+
+To further validate the clock friction mechanism, a replication of the main gap-return model (M1) is conducted using an alternative set of non-trading periods: U.S. market holidays. These periods often represent longer closures than a standard weekend and provide a valuable out-of-sample test of the main hypothesis.
+
+For this analysis, the model is estimated on a subsample consisting only of the first trading days immediately following a market holiday. The primary independent variable, the absolute weekend return ($|r_t^{Wkend}|$), is replaced with an analogous absolute holiday return variable, $|r_t^{Hol}|$. This variable is defined as the absolute log return of the BTC index from the market close on the day before the holiday period to the market open on the first trading day after the holiday. The model specification is otherwise identical to M1:
+\begin{equation}
+    |Gap_{i,t}| \times 10,000 = \alpha_i + \tau_m + \beta_1 |r_t^{Hol}| + \beta_2 \mathbf{1}[r_t^{Hol} < 0] + \varepsilon_{i,t}
+\end{equation}
+A positive and statistically significant estimate for $\beta_1$ in this specification would provide strong corroborating evidence for the clock friction mechanism, demonstrating that the effect is a general feature of prolonged market closures and not an artifact specific to the weekend cycle.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The Weekend Gap Relationship (M1)}
+\label{subsec:results_m1}
+
+This section presents the primary empirical findings of the study, beginning with the test of the central hypothesis: that information accumulated over a weekend is directly incorporated into the opening prices of spot Bitcoin ETFs. The results from Model M1 provide strong evidence supporting this mechanism.
+
+The primary visual evidence is presented in Figure \ref{fig:weekend_gap_scatter}. The binned scatter plot reveals a clear, strong, and approximately linear relationship between the absolute weekend return of the underlying Bitcoin index (horizontal axis) and the absolute opening gap of the ETFs on the subsequent Monday (vertical axis). While the correlation coefficient across the full sample of 571 observations is a robust 0.59, the correlation between the binned means shown in the figure is even higher, confirming the strength of this association visually. The robust Huber regression line (dashed red) closely tracks the standard OLS fit (solid blue), indicating that the relationship is not driven by outliers. This visual demonstrates that larger weekend price movements are consistently associated with proportionally larger opening price dislocations in the ETFs.
+
+% Figure F1: Binned Scatter Plot
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{F1_weekend_gap_binned_scatter.png}
+    \caption{Weekend Return vs. Monday Gap (Binned Scatter)}
+    \label{fig:weekend_gap_scatter}
+    \parbox{\textwidth}{\footnotesize Notes: This figure presents a binned scatter plot for the final sample of eight ETFs ($n=571$). The dependent variable (y-axis) is the absolute Monday ETF opening gap ($|\mathrm{Gap}|$) in basis points. The independent variable (x-axis) is the absolute weekend Bitcoin return ($|r^{\mathrm{Wkend}}|$) in percentage points. The plot is constructed using 20 equal-frequency bins to ensure stability in the tails. The solid blue line shows the OLS fit, while the dashed red line shows the fit from a robust Huber RLM regression.}
+\end{figure}
+
+Table \ref{tab:model_m1_results} provides the formal regression results for the parsimonious specification of Model M1 (\(|r^{\mathrm{Wkend}}|\) and a sign indicator with ETF and Month fixed effects; the expanded specification with post-treatment controls is relegated to Appendix~A.1 to keep the headline pass-through estimate uncontaminated by post-outcome variables). The coefficient on the \textsl{Absolute Weekend Bitcoin Return} is the key result. The estimate of 76.73 (cluster-robust SE \(7.72\)) is highly statistically significant; inference based on a wild cluster bootstrap-t procedure (Rademacher weights, null-imposed and re-centered, \(B=2000\)) yields a two-sided p-value below 0.001. Economically, for every 1 percentage-point absolute move in the price of Bitcoin over the weekend, the ETF opening gap is, on average, 76.7 basis points wider. This is a substantial and highly predictable pass-through of information from the underlying asset to the ETF's opening price.
+
+\paragraph{Benchmarking against frictionless pass-through.} A natural theoretical reference for the pass-through coefficient is one-for-one transmission: under frictionless weekend arbitrage, an ETF designed to track Bitcoin would open such that the gap equals the weekend BTC return in log-return space, implying \(\beta_1 = 100\) bps per 1\%. A Wald test of \(H_0: \beta_1 = 100\) using the cluster-robust standard error rejects this benchmark at the 1\% level (\(t = (76.73 - 100)/7.72 \approx -3.01\), \(p \approx 0.003\)); a null-imposed re-centered wild cluster bootstrap-t test confirms the rejection (\(p_{\mathrm{boot}} \approx 0\), \(B=2000\)). The point estimate is therefore distinguishable from one-for-one pass-through, with an implied \emph{friction wedge} of approximately 23 basis points per 1\% weekend BTC move---the portion of the underlying weekend return that does not pass through to the opening auction. This wedge is consistent with a microstructure explanation: opening-auction price discovery, inventory-rebalancing premia, and the residual basis risk discussed in Section~1 each shave a few basis points off the upper bound that a frictionless theory would predict. The expanded specification (Appendix~A.1) yields a quantitatively similar estimate (\(\beta_1 \approx 77.57\), wedge \(\approx 22.4\) bps); the rejection of \(\beta_1 = 100\) holds under both specifications.
+
+\paragraph{Economic interpretation of the intercept.} The intercept of approximately 98 basis points (cluster-robust SE \(\approx 57.0\); two-sided cluster \(p \approx 0.09\)) is the model's estimate of the average absolute opening gap on a hypothetical \emph{calm} Monday (\(|r^{\mathrm{Wkend}}| = 0\)) in the omitted ETF/month strata. Its magnitude is substantively interesting and warrants explicit discussion. It is too large to plausibly reflect estimation noise alone: rather, it represents a \emph{baseline opening dispersion} that arises even in the absence of any weekend BTC move. This baseline is interpretable as the sum of three structural components inherent to listing a 24/7 underlying on a closed venue: (i) overnight inventory-rebalancing premia that designated market makers charge for warehousing exposure across the weekend close \citep{Stoll2000, Amihud1980}, (ii) opening-auction price-discovery noise inherent to the call-auction mechanism that absorbs the entire backlog of overnight order imbalance at 09:30 ET \citep{Madhavan1992, Hasbrouck1995, Barclay1990}, and (iii) residual NAV-parity dispersion across the eight included ETFs whose creation/redemption baskets reference distinct (though closely correlated) BTC spot indices. The intercept is therefore a structural feature of trading a continuously priced asset through a discretely re-opening venue, not a friction that scales with the weekend return itself. Its substantive presence---roughly 100 bps even on calm Mondays---reinforces the policy implication of the paper: opening-auction design choices (e.g., extended pre-open price-discovery windows or expanded NAV transparency at the open) could plausibly reduce this baseline component independently of any moderation in weekend volatility.
+
+The coefficient on the \textsl{Indicator for Negative Weekend Return} is \(-35.69\) (cluster-robust SE \(19.94\); two-sided cluster \(p \approx 0.074\)) and is borderline significant. This provides weak evidence that opening gaps following negative weekend returns may be slightly smaller than those following positive returns of the same magnitude, though this asymmetry is not a primary feature of the data. The model explains \(70.0\%\) of the variation in Monday opening gaps, with an R-squared of 0.700.
+
+% Table T1: Parsimonious M1 Regression Results (headline)
+\begin{table}[h!]
+\centering
+\caption{The Impact of Weekend Returns on Monday Opening Gaps (Model M1, parsimonious specification)}
+\label{tab:model_m1_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lc}
+\toprule
+ & \textbf{Absolute Opening Gap (bps)} \\
+\midrule
+\textbf{Absolute Weekend Bitcoin Return (\%)} & \textbf{76.73***} \\
+ & \textbf{(7.72)} \\
+Indicator for Negative Weekend Return & -35.69 \\
+ & (19.94) \\
+Intercept (baseline opening dispersion) & 98.08 \\
+ & (57.04) \\
+\midrule
+ETF Fixed Effects & Yes \\
+Month Fixed Effects & Yes \\
+Observations & 571 \\
+Clusters (Week) & 73 \\
+R-squared & 0.700 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Benchmark test} $H_0: \beta_1 = 100$ (frictionless one-for-one pass-through)} \\
+\quad Wald $t$ (cluster-robust) & $-3.01$ \\
+\quad Wald $p$ (two-sided) & $0.003$ \\
+\quad Wild cluster bootstrap-$t$ $p$ & $<0.001$ \\
+\quad Implied friction wedge (bps per 1\%) & $23.27$ \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\footnotesize Notes: This table presents OLS regression results for the parsimonious specification of Model M1 (Table~T1 of the article). The dependent variable is the absolute ETF opening gap ($|\mathrm{Gap}|$) in basis points. The primary regressor is the absolute weekend Bitcoin return ($|r^{\mathrm{Wkend}}|$) in percentage points. Specification: $|\mathrm{Gap}|_{i,t} = \alpha_i + \tau_m + \beta_1 |r^{\mathrm{Wkend}}_t| + \beta_2 \mathbf{1}[r^{\mathrm{Wkend}}_t < 0] + \varepsilon_{i,t}$ with ETF fixed effects ($\alpha_i$) and Month fixed effects ($\tau_m$). Cluster-robust standard errors by ISO calendar week are in parentheses; the wild cluster bootstrap-$t$ procedure (Rademacher weights, null-imposed and re-centered) uses $B=2000$. Significance codes: '***' p$<$0.001. The benchmark test rejects the frictionless one-for-one pass-through reference value $\beta_1 = 100$ at the 1\% level; the implied wedge of $\approx 23$ bps per 1\% weekend BTC move quantifies the share of the underlying weekend return that fails to pass through to the opening auction. The expanded specification with the post-treatment controls $|\mathrm{Prem}|$, $\mathrm{TE}$, and $\mathbf{1}[\text{AfterHoliday}]$ is reported as Appendix Table~\ref{tab:A1_M1_full}.}
+\end{table}
+
+\subsection{Liquidity Stress and Execution Costs (M2)}
+
+To formally quantify the intraday market impact of overnight price dislocations, a set of linear models (M2) is specified. The objective is to measure the marginal effect of the Monday opening gap, denoted as $|\text{Gap}|$, on three primary indicators of market conditions: intraday trading volume, a measure of liquidity; and absolute premium and tracking error, two key measures of execution cost and market efficiency.
+
+\subsubsection{Regression Analysis and Interpretation}
+The following fixed-effects model is estimated for each of the three outcome variables:
+$$
+Y_{i,t} = \alpha_i + \gamma_m + \beta |\text{Gap}|_t + \epsilon_{i,t}
+$$
+where $Y_{i,t}$ is the outcome variable (log dollar volume, absolute premium in bps, or tracking error in bps) for ETF $i$ on Monday $t$. The model includes ETF fixed effects ($\alpha_i$) to control for time-invariant, fund-specific characteristics, and month fixed effects ($\gamma_m$) to absorb broader time trends and seasonality. Standard errors are clustered at the weekly level to account for potential serial correlation in the residuals.
+
+The results, presented in Table~\ref{tab:m2_results}, show a clear and economically significant divergence in how liquidity and execution costs respond to opening price stress. The primary market reaction is a surge in trading activity, while the degradation in execution quality is minimal.
+
+\paragraph{Panel A: Dollar Volume Response ($\delta_1$)}
+The analysis reveals a strong, positive, and statistically significant relationship between the magnitude of the Monday opening gap and subsequent intraday dollar volume. The estimated coefficient for $|\text{Gap}|$ is $\delta_1 \approx 0.000775$. This implies that for each 1 basis point increase in the opening gap, dollar volume increases by approximately 0.0775\%.
+
+To make this more intuitive, the economic magnitude can be evaluated at larger gap sizes. A 100 bps opening gap is associated with an approximate 8.1\% increase in dollar volume ($e^{0.000775 \times 100} - 1$). This effect is substantial, scaling to a nearly 60\% increase for a 600 bps gap. The relationship is statistically significant, with a p-value of 0.014 based on clustered standard errors. The wild cluster bootstrap-t p-value is slightly higher at 0.087, which still suggests a meaningful relationship, particularly given the strong economic magnitude. This finding strongly supports the hypothesis that large overnight price movements trigger significant intraday trading as market participants reposition portfolios and arbitrageurs act on the dislocation.
+
+\paragraph{Panel B \& C: Execution Cost Response ($\phi_1, \theta_1$)}
+In contrast to the volume response, the impact on execution costs is directionally consistent with the friction mechanism but \emph{statistically inconclusive} at conventional thresholds. The estimates are reported transparently rather than treated as confirmatory evidence on the basis of direction-of-sign agreement alone.
+\begin{itemize}
+    \item \textbf{Absolute Premium ($\phi_1$):} The coefficient for the absolute premium is $\phi_1 \approx 0.00980$, implying an increase of 0.98 bps for a 100 bps opening gap. The cluster-robust 95\% confidence interval and the wild cluster bootstrap-$t$ p-value both fail to reject zero (p-cluster $= 0.269$, p-bootstrap $= 0.436$); the 95\% percentile wild-cluster bootstrap CI for $\phi_1$ straddles zero. The point estimate is positive in line with the hypothesis, but the data do not statistically support a non-zero effect at the conventional 5\% threshold.
+    \item \textbf{Tracking Error ($\theta_1$):} Similarly, $\theta_1 \approx 0.00531$ (0.53 bps for a 100 bps gap). Inference is again inconclusive (p-cluster $= 0.171$, p-bootstrap $= 0.357$), and the percentile bootstrap CI for $\theta_1$ includes zero. This pattern is best read as directional evidence in favor of the predicted sign rather than as confirmation that opening-gap dislocations propagate detectably into closing premium or tracking error at the resolution of the present sample.
+\end{itemize}
+Two readings of this pattern are tenable and are not adjudicated by the present data. The first is that arbitrage capital is sufficiently quick to compress any opening dislocation by EOD on the included ETFs, leaving the closing premium and tracking-error metrics nearly unmoved on average. The second is that the test simply lacks power: with 571 ETF-day observations and 73 ISO-week clusters, conventional thresholds may be conservative for small per-bps movements in the closing premium/TE. Either way, the central conclusion that emerges from M2 is that \emph{volume} is the unambiguous market response to opening gaps; \emph{premium and tracking error} respond in the expected direction but the present sample does not support a strong inference about their magnitude. Section~\ref{subsec:dollar_impact} reports the magnitude of the friction at the moment it actually \emph{hits} the investor---the open---which Panel~C of Table~\ref{tab:money_table} shows is materially different from the closing-premium estimate.
+
+\begin{table}[h!]
+\centering
+\caption{Liquidity and Execution Cost Response to Monday Opening Gaps (M2)}
+\label{tab:m2_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Panel \& Dependent Variable} & \textbf{Coefficient} & \textbf{SE (Cluster)} & \textbf{p-value (Cluster)} & \textbf{p-value (Bootstrap)} \\
+\midrule
+\multicolumn{5}{l}{\textbf{A. Liquidity Response: ln(Dollar Volume)}} \\
+\quad \textit{abs\_gap\_bps} ($\delta_1$) & 0.000775 & 0.000315 & 0.014 & 0.087 \\
+\midrule
+\multicolumn{5}{l}{\textbf{B. Execution Cost Response: Absolute Premium (bps)}} \\
+\quad \textit{abs\_gap\_bps} ($\phi_1$) & 0.00980 & 0.00887 & 0.269 & 0.436 \\
+\midrule
+\multicolumn{5}{l}{\textbf{C. Execution Cost Response: Tracking Error (bps)}} \\
+\quad \textit{abs\_gap\_bps} ($\theta_1$) & 0.00531 & 0.00388 & 0.171 & 0.357 \\
+\midrule
+\midrule
+\textbf{Economic Magnitude} & \multicolumn{2}{c}{\textbf{\% $\Delta$ Volume}} & \textbf{$\Delta$ Premium (bps)} & \textbf{$\Delta$ TE (bps)} \\
+\midrule
+Impact of a 100 bps $|\text{Gap}|$ & \multicolumn{2}{c}{+8.1\%} & +0.98 & +0.53 \\
+Impact of a 300 bps $|\text{Gap}|$ & \multicolumn{2}{c}{+26.0\%} & +2.94 & +1.59 \\
+Impact of a 600 bps $|\text{Gap}|$ & \multicolumn{2}{c}{+59.2\%} & +5.88 & +3.18 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize \textit{Notes:} Results from regressions on 571 ETF-day observations with 73 weekly clusters. All models include ETF and Month fixed effects. Bootstrap p-values are from 2000 wild cluster bootstrap-t replications. Economic magnitude for volume is calculated as $e^{\delta_1 \cdot \Delta} - 1$.}
+\end{tabular}%
+}
+\end{table}
+
+
+\subsubsection{Unconditional Stress Distributions}
+
+To complement the conditional regression analysis, the \textit{unconditional} distributions of the stress metrics are examined in Figure~\ref{fig:unconditional_dist}. These plots compare the overall distribution of absolute premium and tracking error on Mondays versus all other weekdays, without conditioning on the size of the opening gap.
+
+\begin{figure}[h!]
+    \centering
+    % NOTE: For this to compile, the image files must be in the same directory as the .tex file.
+    \includegraphics[width=0.48\textwidth]{F2_density_abs_prem_by_monday.png}
+    \includegraphics[width=0.48\textwidth]{F2_density_te_bps_by_monday.png}
+    \includegraphics[width=0.96\textwidth]{F2_qq_monday_vs_nonmonday.png}
+    \caption{Unconditional distributions of absolute premium and tracking error. The density plots (top) compare Mondays (blue) vs. non-Mondays (orange). The QQ plot (bottom) compares quantiles of the absolute premium distributions (Monday on x-axis, Non-Monday on y-axis). Points on the 45-degree line indicate identical distributions.}
+    \label{fig:unconditional_dist}
+\end{figure}
+
+The density plots show that the distributions for both metrics are highly similar across day types. The central tendencies and dispersions are nearly identical, with only a modestly heavier right tail for the absolute premium on Mondays. This indicates that, on an average day, execution costs on Mondays are not substantially higher than on other days.
+
+The quantile-quantile (QQ) plot provides a more detailed comparison of the distributional tails for the absolute premium. It plots the quantiles of the Monday distribution against the quantiles of the non-Monday distribution. If the distributions were identical, all points would lie on the 45-degree line. The plot shows that points lie very close to this line, with a slight deviation above the line in the extreme right tail, suggesting that non-Mondays may have had slightly more extreme outliers in this specific sample.
+
+Crucially, these unconditional visuals do not contradict the regression findings. They demonstrate that the average Monday is not inherently more stressful than any other day. The conditional model in Table~\ref{tab:m2_results} isolates the specific impact of a large opening gap, showing that these stress events, when they do occur, trigger a predictable market response. The small unconditional differences are entirely consistent with the modest conditional effects found on execution costs.
+
+\subsection{Quantifying the Dollar Impact}
+\label{subsec:dollar_impact}
+
+To translate the market quality metrics from basis points into more tangible economic terms, this section quantifies the lower-bound costs for a representative investor. The analysis focuses on the most acute periods of stress: Mondays following a weekend in the top decile, as measured by the absolute return of the underlying Bitcoin index ($|r_{t}^{\text{Wkend}}|$). For this sample, the analysis isolates trading days where the weekend price movement exceeded 5.20\%. On these high-stress days, three complementary cost metrics are reported. The first, \textsl{Overpay per \$1M}, is the absolute end-of-day premium/discount multiplied by a \$1 million notional trade value ($|\text{Prem}_{\text{close}}| \times \$1,000,000$); it measures the residual dislocation that survives intraday arbitrage. The second, \textsl{Tracking Shortfall per \$1M}, is the daily close-to-close tracking error multiplied by the same notional ($\text{TE}_{\text{close}} \times \$1,000,000$). The third, \textsl{Open-Stress per \$1M}, is the open-time tracking-error proxy multiplied by the same notional ($\text{TE}^{\text{open}} \times \$1,000,000$), where $\text{TE}^{\text{open}}_{i,t} = |(\ln \text{Open5VWAP}^{\text{ETF}}_{i,t} - \ln \text{Close}^{\text{ETF}}_{i,t-1}) - r^{\text{Wkend}}_t|$. The third metric is the economically correct measure of the friction at the moment it \emph{hits} the investor: the open. An investor who must execute at the opening auction faces this dislocation directly, whereas the first two metrics reflect the residual after arbitrage has had the trading day to compress the dislocation. All three figures remain conservative because they do not account for quote-level bid--ask spreads.
+
+
+
+\begin{table}[h!]
+\centering
+\caption{Economic Cost of Clock Friction on High-Stress Days}
+\label{tab:money_table}
+
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\small
+
+% X = wrap cho cột text; các cột còn lại đặt bề rộng để không vỡ lề
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{2.2cm}
+  >{\centering\arraybackslash}p{2.2cm}
+  >{\raggedleft\arraybackslash}p{2.6cm}
+@{}}
+\toprule
+\multicolumn{4}{p{\dimexpr\linewidth-2\tabcolsep}}{\centering\textbf{Panel A: EOD-Resolved Costs per \$1M Traded (Top-Decile Weekends)}}\\
+\midrule
+\textbf{Cost Metric} & \textbf{Median} & \textbf{P25} & \textbf{P75} \\
+\midrule
+Overpay (EOD $|\text{Prem}_{\text{close}}|$) & \$\num{3230} & \$\num{1140} & \$\num{4960} \\
+Tracking Shortfall (EOD $\text{TE}_{\text{close}}$) & \$\num{1020} & \$\num{440}  & \$\num{1790} \\
+\midrule
+\multicolumn{4}{p{\dimexpr\linewidth-2\tabcolsep}}{\centering\textbf{Panel B: Open-Time Cost per \$1M Traded (revised --- cost at the moment friction hits)}}\\
+\midrule
+\textbf{Cost Metric} & \textbf{Median} & \textbf{P25} & \textbf{P75} \\
+\midrule
+Open-Stress ($|\text{TE}^{\text{open}}|$, ETF-date level) & \$\num{1940} & \$\num{540} & \$\num{4730} \\
+Open-Stress ($|\text{TE}^{\text{open}}|$, event-level median) & \$\num{1950} & \$\num{1430} & \$\num{4510} \\
+\midrule
+\multicolumn{4}{p{\dimexpr\linewidth-2\tabcolsep}}{\centering\textbf{Panel C: Top 5 Most Costly Mondays (Case Studies)}}\\
+\midrule
+\textbf{Date} & \textbf{ETF} & \textbf{Wkend Return (\%)} & \textbf{Overpay per \$1M} \\
+\midrule
+2024-08-05 & IBIT & 21.45 & \$\num{9590} \\
+2024-04-08 & FBTC & 6.82  & \$\num{5890} \\
+2025-03-10 & ARKB & 5.20  & \$\num{5870} \\
+2025-04-07 & EZBC & 9.18  & \$\num{5730} \\
+2025-03-03 & IBIT & 9.83  & \$\num{5130} \\
+\bottomrule
+\end{tabularx}
+
+\begin{minipage}{\linewidth}
+\footnotesize
+\textit{Notes:} This table quantifies the dollar cost of clock friction for a representative \$1 million trade on high-stress days (top-decile weekends with $|r^{\text{Wkend}}|>5.20\%$, $n=64$ ETF-day observations spanning $8$ distinct Mondays). P25 and P75 denote the 25th and 75th percentiles. \textbf{Panel A} reports two EOD-resolved measures: the absolute end-of-day premium/discount and the close-to-close tracking error, both multiplied by \$1M. \textbf{Panel B} reports the revised \emph{open-time} cost, $|\text{TE}^{\text{open}}| \times \$1\text{M}$, evaluated both at the ETF-date level and at the event level (median across the eight included ETFs per Monday). Open-time stress is the economically correct measure of the cost imposed on an investor who must transact at the open---the moment the clock-friction dislocation is largest. \textbf{Panel C} lists the five most costly events ranked by Overpay per \$1M. All dollar figures are rounded to the nearest \$10. The EOD-resolved Overpay is in some cases \emph{larger} than the median Open-Stress (\$3{,}230 vs.\ \$1{,}940 at the ETF-date level), implying that intraday arbitrage compresses but does not fully reverse the morning dislocation; the open-time measure better captures the cost actually paid by an opening-auction execution, while the EOD measure better captures the cost paid by a creation/redemption basket settling on NAV. 95\% percentile block-bootstrap confidence intervals (block~=~Monday date, $B=2000$) are reported in the accompanying artifact \texttt{output/money\_table/<ts>/report.json} for all three metrics.
+\end{minipage}
+\end{table}
+
+
+
+The results are summarized in Table \ref{tab:money_table}. Panel A presents the distribution of costs across all 64 ETF-day observations that fall into this top-decile category. The median overpay cost on these high-stress days was \$3,230 per \$1 million traded, with an interquartile range (IQR) of [\$1,140, \$4,960]. The median tracking shortfall was \$1,020 per \$1 million, with an IQR of [\$440, \$1,790]. These costs are economically significant and illustrate the direct financial consequence of the clock friction for market participants who must transact on days following large weekend price moves.
+
+Panel B provides concrete case studies of the five Mondays with the highest observed overpay costs in the sample. These examples highlight the direct link between the magnitude of the weekend's information shock and the resulting execution costs. For instance, on August 5, 2024, following a weekend where Bitcoin's price moved by over 21\%, an investor in the IBIT ETF would have faced a potential overpay of approximately \$9,590 per \$1 million traded. These events are also associated with a surge in trading volume, consistent with the findings in Section 4.2, indicating a widespread need for portfolio repositioning in the face of significant price dislocations.
+
+
+\section{Robustness Checks}
+\label{sec:robustness}
+\subsection{Alternative snapshot times}
+\label{subsec:alt_snapshots}
+
+% \sisetup{group-separator={,}, detect-weight=true, detect-inline-weight=math}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Robustness to alternative snapshot times: \(\beta_1\) stability and inference (cluster-robust).}
+  \label{tab:R1_snapshots}
+
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.12}
+  \small
+
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}X        % Specification (wrap)
+    S[table-format=2.2]                    % beta_1
+    S[table-format=2.2]                    % SE_cluster
+    >{\centering\arraybackslash}p{2.9cm}   % 95% CI (cluster)
+    S[table-format=2.2]                    % t
+    S[table-format=1.3]                    % p_cluster
+    S[table-format=1.3]                    % R^2
+    >{\raggedleft\arraybackslash}p{2.1cm}  % n / clusters
+  @{}}
+    \toprule
+    \textbf{Spec} & {\(\boldsymbol{\beta_1}\)} & {\textbf{SE\(_{\text{cluster}}\)}} &
+    \textbf{95\% CI (cluster)} & {\textbf{\(t\)}} & {\textbf{\(p_{\text{cluster}}\)}} &
+    {\(\boldsymbol{R^2}\)} & \textbf{\(n\) / clusters} \\
+    \midrule
+    Main: Fri 16{:}00 / Mon 09{:}30 & 77.57 & 7.28 & {[63.30, 91.83]} & 10.66 & 0.000 & 0.715 & 571 / 73 \\
+    Alt:  Fri 15{:}55 / Mon 09{:}35 & 79.30 & 6.64 & {[66.29, 92.32]} & 11.94 & 0.000 & 0.711 & 571 / 73 \\
+    \addlinespace
+    \multicolumn{8}{@{}l@{}}{\emph{Drift} (Alt vs Main): 2.24\% \(\ (<30\%\) PASS\()\)}\\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{3pt}
+  \begin{minipage}{\linewidth}
+    \footnotesize
+    \textit{Notes:} Both rows are estimated from the current pipeline using \texttt{scripts/m1\_gap\_equation.py} with the alt-input drift check enabled via \texttt{M1\_ALT\_INPUT\_PATH}; the corresponding artifacts (\texttt{m1\_full\_full.json}, \texttt{m1\_full\_tstats\_null0.csv}) are stored under \texttt{output/models\_inference/<ts>/}. Cluster-robust 95\% CIs use the cluster-robust SE. The wild cluster bootstrap-$t$ procedure (Rademacher weights, null-imposed and re-centered, \(B=2000\)) yields \(p_{\text{boot}}\approx 0\) for both specifications; the 2.5/97.5 percentile endpoints of the bootstrap $t^\star$ distribution under $H_0:\beta_1=0$ are recorded in the \texttt{t\_boot\_endpoints} field of the JSON output, and the raw $t^\star$ array is persisted to \texttt{m1\_full\_tstats\_null0.csv} for independent verification.
+  \end{minipage}
+\end{table}
+
+
+Sensitivity to the precise BTC price measurement window was evaluated by comparing the main snapshot (Friday 16{:}00 / Monday 09{:}30 ET) against an alternative snapshot (Friday 15{:}55 / Monday 09{:}35). All values in Table~\ref{tab:R1_snapshots} are reproduced from the current pipeline run identified in \texttt{output/\_paper\_run/<ts>/manifest.json}. The estimated \(\beta_1\) (expanded specification, for direct comparability with the manuscript's earlier robustness reporting) remains stable: \(\beta_{1,\text{main}}=77.57\) bps per 1\% and \(\beta_{1,\text{alt}}=79.30\) bps per 1\%, implying a drift of \(2.24\%\), far below the pre-specified \(30\%\) threshold. Cluster-robust inference indicates strong significance in both cases (\(p\approx 0\)); the wild cluster bootstrap-$t$ test under $H_0:\beta_1=0$ yields \(p_{\text{boot}}\approx 0\) for both ($B=2000$ Rademacher draws, null-imposed and re-centered). Goodness-of-fit and sample structure are essentially unchanged (\(R^2_{\text{main}}=0.715\), \(R^2_{\text{alt}}=0.711\), \(n=571\), clusters \(=73\)). The parsimonious-specification drift, with the same primary/alt input pair, is quantitatively similar (\(\beta_{1,\text{main}}=76.73\); \(\beta_{1,\text{alt}}\) reported in the appendix run output). The current pipeline now stores the complete bootstrap $t^\star$ distribution and its 2.5/97.5 percentile endpoints for both $H_0:\beta_1=0$ and the benchmark $H_0:\beta_1=100$, addressing the prior limitation that percentile CI endpoints were not retained for the original submission's robustness artifacts.
+
+\subsection{Holiday replication (M3) and small-cluster robustness}
+\label{subsec:holiday_m3}
+To test whether the friction mechanism intensifies with longer closures, the model was re-estimated on post-holiday open gaps using \(|r^{\text{Holiday}}|\) as the driver (M3). The estimate is large, positive, and statistically significant under both cluster-robust and bootstrap inference: \(\beta_1 \approx 114.98\) bps per 1\% \(|r^{\text{Holiday}}|\), \(R^2 \approx 0.988\), \(n=104\) ETF-date rows across $G=13$ ISO-week clusters.
+
+\paragraph{Small-cluster robustness.} Asymptotic guarantees for the wild cluster bootstrap-$t$ degrade well below the rule-of-thumb $G\approx30$; with $G=13$ the result is therefore re-tested with two non-asymptotic procedures. (i) A \emph{leave-one-cluster-out} (LOCO) diagnostic re-fits M3 thirteen times, each time dropping one ISO-week cluster, and records the per-drop coefficient. The LOCO range is $[\beta_{\min}, \beta_{\max}]=[98.86, 121.44]$ with median $114.98$ and maximum absolute drop from baseline of $16.13$ bps; no single cluster is responsible for the result, and the LOCO range stays comfortably above zero. (ii) An \emph{exact cluster-level sign-flip permutation test} enumerates all $2^{13}=8192$ Rademacher sign vectors over the thirteen clusters, applies each to the restricted (null-imposed) residuals to form $y^\star$, refits the unrestricted M3 specification with cluster-robust standard errors, and records the $t$-statistic on $|r^{\text{Holiday}}|$. The observed $t_{\text{obs}}=20.62$ lies far above the 97.5th percentile of the permutation distribution ($\approx 14.22$); the two-sided exact permutation $p$-value is $0.0062$. Both diagnostics confirm that the M3 finding is not an artifact of the small number of clusters: LOCO sensitivity is bounded, and the exact sign-flip permutation $p$ closely tracks the wild-bootstrap-$t$ $p$-value reported below. For context, benchmark weekend results from M1 are reported alongside in Table~\ref{tab:R2_compare}, and the magnitude comparison shows an amplified holiday effect.
+
+
+
+% ---------- Panel B: Weekend benchmark (M1) vs Holiday (M3) ----------
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \scriptsize
+  \caption{Weekend benchmark (M1) versus Holiday (M3): coefficient comparison and amplification.}
+  \label{tab:R2_compare}
+  \begin{threeparttable}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l
+                  S[table-format=3.2]
+                  l
+                  S[table-format=1.4]
+                  l @{}}
+    \toprule
+    \textbf{Specification} & {\(\beta_1\)} & \textbf{95\% CI (cl)} & {\(\boldsymbol{R^2}\)} & \textbf{\(n\) / clusters} \\
+    \midrule
+    M1: Weekend (\(|r^{\text{Wkend}}|\)) & 77.57 & {[63.30, 91.83]} & 0.714 & 571 / 73 \\
+    M3: Holiday (\(|r^{\text{Holiday}}|\)) & 114.98 & {[104.05, 125.91]} & 0.988 & 104 / 13 \\
+    \addlinespace
+    \multicolumn{5}{@{}l@{}}{\emph{Amplification (M3 -- M1):} \(+37.41\) bps \(\approx +48.2\%\);\ \ M3 \(>\) M1.}\\
+    \bottomrule
+  \end{tabular*}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item \emph{Notes:} M1 statistics reported from stored weekend benchmark artifacts. All intervals use cluster-robust SEs. The amplification summary compares point estimates (bps per 1\% absolute return). 
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\noindent\textit{Interpretation.} The holiday coefficient is economically large and statistically decisive under cluster-robust inference (\(p\approx 0\)), wild cluster bootstrap-$t$ (\(p_{\text{boot}}=0.0065\)), \emph{and} the exact $2^{13}$ sign-flip permutation test (\(p_{\text{perm}}=0.0062\)). Relative to the weekend benchmark, the point estimate increases by about \(37.4\) bps (\(\sim 48.2\%\)), consistent with frictions that persist and intensify over longer market closures. The high \(R^2\), consistent clustering/sampling design, and small-cluster robustness diagnostics (LOCO range $[98.86, 121.44]$; exact permutation $p\approx 0.006$) together rule out the small-$G$ concern that a single ISO-week cluster could drive the holiday-replication result. The LOCO table and the full $2^{13}$-element permutation $t^\star$ array are persisted to \texttt{output/m3\_holiday\_replication/m3\_loco\_table.csv} and \texttt{m3\_signflip\_tstats.csv}, respectively, for independent verification.
+
+
+\subsection{Falsification test}
+\label{subsec:placebo}
+A placebo design was implemented by regressing the current Monday absolute gap \((|{\rm Gap}_t|)\) on the \emph{next} weekend's absolute return \((|r^{\rm Wkend}_{t+1}|)\). Two specifications are reported in Table~\ref{tab:R3_placebo}: \textbf{P1} regresses \(|{\rm Gap}_t|\) on the lead \(|r^{\rm Wkend}_{t+1}|\) only; \textbf{P2} adds the contemporaneous driver \(|r^{\rm Wkend}_{t}|\) as a control. Under the preferred wild cluster bootstrap inference, the coefficient on the lead variable is statistically indistinguishable from zero in both specifications. This rules out simple anticipation or spurious correlation as explanations for the main M1 result.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{8pt}
+  \renewcommand{\arraystretch}{1.2}
+  \caption{Placebo regressions: next weekend's absolute return does not predict the current Monday gap.}
+  \label{tab:R3_placebo}
+  \begin{threeparttable}
+  \begin{tabular}{lrrrl}
+    \toprule
+    \textbf{Specification} & \(\boldsymbol{\gamma}\) & \textbf{SE\(_{\text{cl}}\)} & \(\boldsymbol{p_{\text{boot}}}\) & \(\boldsymbol{n}\)\,/\,\textbf{cl.} \\
+    \midrule
+    P1: Lead only                  & $-23.53$ & 10.58 & 0.489 & 448\,/\,56 \\
+    P2: Lead with contemp.\ control & $-6.68$ & 3.29  & 0.506 & 448\,/\,56 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item \emph{Notes:} Wild cluster bootstrap \(p\)-values are reported as the primary inference criterion; both fail to reject \(H_0:\gamma=0\). Cluster-robust standard errors (SE\(_{\text{cluster}}\)) and the sample structure (ETF-date rows; ISO-week clusters) are shown for reference. In P2, the contemporaneous coefficient on \(|r^{\rm Wkend}_{t}|\) is positive and large (estimate \(\approx 74.76\) bps per 1\%), consistent with the benchmark specification, while the lead coefficient remains null under bootstrap inference.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+
+\subsection{Winsorization and rank regressions}
+\label{subsec:winsor_rank}
+Robustness of the M2 relationships was assessed under two outlier-handling strategies for the \(|\text{Gap}|\) regressor: (i) winsorization at the 2\% tails and (ii) replacement with the percentile rank in \([0,1]\). All specifications retain the benchmark sample and clustering (\(n=571\), \(73\) clusters). Stored artifacts indicate that sign patterns are preserved for all outcomes, statistical strength for the volume response increases under winsorization, and the rank specification remains statistically significant under both cluster-robust and bootstrap criteria. Premium and tracking error (TE) retain modest positive effects across all treatments.
+
+% ---------- Panel A: M2 — ln(Volume) responses to |Gap| treatments ----------
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \scriptsize
+  \caption{M2: Response of \(\ln(\text{Volume})\) to \(|\text{Gap}|\) under winsorization and rank transformations.}
+  \label{tab:R4_vol}
+  \begin{threeparttable}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l
+                  S[table-format=1.6]
+                  S[table-format=1.6]
+                  l
+                  l
+                  S[table-format=1.3]
+                  l @{}}
+    \toprule
+    \textbf{Specification} &
+    {\(\beta\)} &
+    {SE\(_{\text{cl}}\)} &
+    \textbf{\(p_{\text{cl}}\)} &
+    \textbf{\(p_{\text{boot}}\)} &
+    {\(\boldsymbol{R^2}\)} &
+    \textbf{\(n\) / clusters} \\
+    \midrule
+    Baseline: \(|\text{Gap}|\) (bps)   & 0.000775 & 0.000315 & 0.0139 & 0.0875 & 0.912 & 571 / 73 \\
+    Winsor 2\%: \(|\text{Gap}|\) (bps) & 0.001185 & 0.000209 & \(1.47\times 10^{-8}\) & --- & 0.916 & 571 / 73 \\
+    Rank: \(\text{rank}(|\text{Gap}|)\in[0,1]\) & 0.748118 & 0.186572 & 0.000061 & 0.0025 & 0.911 & 571 / 73 \\
+    \bottomrule
+  \end{tabular*}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item \emph{Notes:} Coefficients \(\beta\) measure the change in \(\ln(\text{Volume})\) per 1 bps increase in \(|\text{Gap}|\) (baseline, winsor) or per 1.0 increase in the percentile rank (rank). Bootstrap \(p\)-values were stored for the baseline and rank variants; the winsorized artifact did not store \(p_{\text{boot}}\) (reported as ``---'').
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+% ---------- Panel B: M2 — Premium and TE responses to |Gap| treatments ----------
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \scriptsize
+  \caption{M2: Premium and tracking error (TE) responses to \(|\text{Gap}|\) under winsorization and rank transformations.}
+  \label{tab:R4_prem_te}
+  \begin{threeparttable}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l
+                  l
+                  S[table-format=1.4]
+                  l
+                  l
+                  S[table-format=1.3]
+                  l @{}}
+    \toprule
+    \textbf{Outcome} & \textbf{Specification} & {\(\beta\)} & {SE\(_{\text{cl}}\)} & \textbf{\(p_{\text{cl}}\)} & {\(\boldsymbol{R^2}\)} & \textbf{\(n\) / clusters} \\
+    \midrule
+    \multirow{3}{*}{Premium (bps)} 
+      & Baseline: \(|\text{Gap}|\) (bps)   & 0.009798 & 0.008871 & 0.2693 & 0.317 & 571 / 73 \\
+      & Winsor 2\%: \(|\text{Gap}|\) (bps) & 0.012858 & 0.012141 & 0.2896 & 0.318 & 571 / 73 \\
+      & Rank: \(\text{rank}(|\text{Gap}|)\) & 3.851798 & 10.838053 & 0.7223 & 0.309 & 571 / 73 \\
+    \addlinespace
+    \multirow{3}{*}{TE (bps)}
+      & Baseline: \(|\text{Gap}|\) (bps)   & 0.005307 & 0.003876 & 0.1709 & 0.234 & 571 / 73 \\
+      & Winsor 2\%: \(|\text{Gap}|\) (bps) & 0.002886 & 0.004098 & 0.4813 & 0.224 & 571 / 73 \\
+      & Rank: \(\text{rank}(|\text{Gap}|)\) & 0.892860 & 3.410740 & 0.7935 & 0.222 & 571 / 73 \\
+    \bottomrule
+  \end{tabular*}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item \emph{Notes:} Premium and TE coefficients are expressed in bps per bps of \(|\text{Gap}|\) (baseline, winsor) or per 1.0 rank unit (rank). Stored bootstrap \(p\)-values (not shown to conserve width) are available for baseline and rank; the winsorized artifacts did not store \(p_{\text{boot}}\).
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\noindent\textit{Interpretation.} Sign consistency is maintained across all treatments. For volume, the economic magnitude is substantial: under the baseline coefficient, \(|\text{Gap}|=300\)–\(600\) bps maps to approximately \(+0.23\)–\(0.47\) in \(\ln(\text{Vol})\); winsorization yields \(+0.36\)–\(0.71\); and a rank increase of \(\Delta \text{rank}=0.4\) implies about \(+0.30\). Premium and TE exhibit modest positive responses that remain within a few bps for comparable \(|\text{Gap}|\) ranges. Together, these results indicate that the M2 relationships are systematic features of the data and are not driven by a handful of extreme \(|\text{Gap}|\) observations.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\subsection{Summary of key findings}
+\label{subsec:conclusion_summary}
+The evidence indicates that a persistent weekend (and holiday) trading-hour mismatch between continuously traded Bitcoin and time-limited U.S. spot ETFs creates large, predictable opening gaps on the next exchange session. In the parsimonious benchmark gap--return model (M1), the ETF Monday opening gap loads tightly on the absolute weekend return of Bitcoin, with an estimated pass-through of \(\beta_1 \approx 76.73\) bps per 1\% \(|r^{\text{Wkend}}|\) and strong cluster-robust and bootstrap significance (\(R^2 \approx 0.700\); \(n=571\); 73 clusters); the expanded specification with post-treatment controls (Appendix~A.1) yields a quantitatively similar \(\beta_1 \approx 77.57\) (\(R^2 \approx 0.715\)). A frictionless one-for-one pass-through reference (\(\beta_1=100\) bps per 1\%) is rejected at the 1\% level under both cluster-robust Wald inference and a null-imposed wild cluster bootstrap-$t$, implying a friction wedge of approximately 23 bps per 1\% weekend BTC move---roughly a quarter of the underlying weekend return is absorbed at the open by opening-auction price discovery, inventory premia, and residual NAV-parity dispersion rather than transmitted to the ETF price. The estimate is stable to \(\pm 5\) minute shifts in the snapshot window (drift \(\approx 2.2\%<30\%\)), and the mechanism strengthens following longer market closures: the holiday replication (M3) yields \(\beta_1 \approx 114.98\) bps per 1\% \(|r^{\text{Holiday}}|\) with narrow cluster and bootstrap intervals (\(n=104\); 13 clusters), a leave-one-cluster-out range of $[98.86, 121.44]$, and an exact 2$^{13}$ sign-flip permutation $p \approx 0.006$. Placebo tests that regress the current Monday gap on the \emph{next} weekend's return produce coefficients statistically indistinguishable from zero under the preferred wild cluster bootstrap, ruling out simple anticipation or spurious correlation as drivers of the main result. A direct test of whether the M1 sample's missing-opening-price attrition correlates with weekend volatility (Appendix~A.\ref{subsec:A_selection_bias}) shows no significant selection bias on the eight M1-included ETFs ($p=0.226$), supporting the view that the headline pass-through is plausibly unbiased on this dimension.
+
+These opening gaps are associated with market-quality responses whose magnitudes differ sharply between the volume and price dimensions, and this asymmetry is reported transparently rather than collapsed into a single ``modest but consistent'' headline. The unambiguous response is on quantity: intraday dollar volume rises significantly with gap size (M2 \(\delta_1 \approx 0.000775\) in \(\ln(\text{Vol}\$)\) per bps of \(|\text{Gap}|\); 95\% wild-cluster-bootstrap percentile CI excludes zero), implying roughly \(+8.1\%\) for a 100 bps gap and scaling to double-digit increases for larger gaps. The price-based stress responses, by contrast, are directionally consistent with the friction mechanism but statistically inconclusive at conventional thresholds: closing premium/discount and close-to-close tracking error increase with $|\text{Gap}|$ (coefficients on the order of $0.0098$ and $0.0053$ bps per bps), but their wild-cluster bootstrap p-values (\(0.44\) and \(0.36\)) and 95\% percentile CIs both straddle zero. The present sample does not establish a non-zero premium/TE response; only the claim that the directional pattern is consistent with the mechanism is warranted, and the data remain inconclusive at the resolution of $n=571$ observations across 73 ISO-week clusters. Crucially, the dollar-cost translation reported in Section~\ref{subsec:dollar_impact} measures friction at the moment it actually hits the investor---the open---using an open-time tracking-error proxy ($|\text{TE}^{\text{open}}|$). On top-decile weekends, the median open-time cost is approximately \$1,940 per \$1M traded (ETF-date level), versus a median EOD-resolved overpay of approximately \$3,230 per \$1M; the two measures answer different questions (cost at the open vs.\ cost surviving to EOD) and complement rather than substitute for one another. Outlier handling confirms that the volume relation is systematic rather than artifact: winsorizing \(|\text{Gap}|\) at the 2\% tails sharply strengthens the volume response, and replacing \(|\text{Gap}|\) with its percentile rank preserves sign and significance under both cluster-robust and bootstrap criteria.
+
+Taken together, the results demonstrate that \emph{clock friction}—caused by imposing exchange trading hours on a natively 24/7 asset—produces sizable, predictable ETF opening gaps and a concomitant deterioration in market quality, expressed as surging trading activity alongside wider premiums/discounts and higher tracking error. Robustness to alternative measurement windows, holiday amplification, falsification tests, and outlier-resistant specifications supports the conclusion that these effects are a stable and policy-relevant feature of the new spot Bitcoin ETF market structure.
+
+\subsection{Implications for theory and practice}
+\label{subsec:implications}
+
+\paragraph{For investors}
+The estimates document a tangible execution cost associated with weekend clock frictions. Predictable and sizable opening gaps translate into systematically higher transaction intensity at the open and, on top-decile weekends, an open-time dollar cost of approximately \$1{,}940 per \$1M traded (median across ETF-dates; \$1{,}950 at the event level; 95\% block-bootstrap CIs reported in Table~\ref{tab:money_table}). Whether these opening dislocations propagate detectably into closing premiums/discounts and close-to-close tracking error is statistically inconclusive at the resolution of the present sample; the point estimates are in the expected direction but their bootstrap confidence intervals straddle zero. For passive strategies, repeated exposure to gap days can erode realized returns when rebalancing or contribution flows are executed into stressed opens, with the magnitude of the friction most clearly captured by the open-time measure rather than by EOD-resolved metrics. For active traders, the opening interval represents an elevated-risk window in which liquidity providers absorb the entire weekend information backlog through a single auction. Practical mitigations follow directly from these facts: (i) avoid mechanical market-on-open instructions on high-stress Mondays; (ii) stagger or time-weight executions away from the opening print when possible; (iii) condition order choice and sizing on pre-open imbalance signals and gap magnitude; and (iv) neutralize anticipated weekend exposure ex ante via the partial CME-futures hedge discussed in Section~1, recognizing the residual basis risk that hedge leaves unresolved. The robust volume response observed in M2 across baseline, winsorized, and rank specifications indicates that these prescriptions address a systematic feature of the distribution rather than a handful of extremes.
+
+\paragraph{For market design}
+The results reveal an inherent inefficiency created by listing a 24/7 underlying on a traditional-hours venue. Because information accumulates continuously while the exchange is closed, the opening auction must instantaneously absorb a multi-day innovation in fundamental value and inventory. This has immediate implications for market maker risk management, opening-auction microstructure, and the ETF primary market. First, inventory costs borne by liquidity providers at the open are mechanically larger on gap days, implying that fee schedules, quoting incentives, and risk limits that are invariant to closure length may be misaligned with actual risk. Second, opening-auction design that relies solely on order-book supply and demand may underweight off-venue information; dissemination of indicative pricing and imbalance data, longer price-discovery windows, or staged/interval auctions on known high-stress opens could better intermediate the accumulated information set. Third, creation/redemption mechanics that impose narrow cutoffs around the close may amplify clock risk for authorized participants; more flexible primary-market processes and operational linkages that better align with the timing of information arrival would reduce the load shifted onto the secondary market’s first print. Collectively, these design adjustments constitute a path for financial engineering that acknowledges the structural clock mismatch and aims to minimize predictable Monday (and post-holiday) dislocations.
+
+\subsection{Limitations and avenues for future research}
+\label{subsec:limits_future}
+Several limitations constrain the current evidence base. First, quote-level and order-book data were not available, preventing direct measurement of bid--ask spreads, depth, and queue dynamics around the open. As a result, stress in price-based measures (premiums/discounts and tracking error) and quantity responses (volume) can be documented, but the precise decomposition into spread widening versus depth withdrawal cannot be established. Second, statistical resolution on the price-based stress responses ($\phi_1$ and $\theta_1$) is limited at the current sample size ($n=571$ ETF-day observations across 73 ISO-week clusters): the wild-cluster-bootstrap percentile CIs for both straddle zero, so the directional evidence cannot be elevated to a confirmed non-zero effect. Longer-horizon samples (as more post-launch data accumulate) would mechanically narrow these intervals. Third, the focus on spot Bitcoin ETFs confines external validity to this market structure; effects in related venues or under alternative auction mechanisms were not examined.
+
+The entire pipeline is instrumented for full reproducibility: bootstrap $t^\star$ distributions (M1 under $H_0:\beta_1=0$ and $H_0:\beta_1=100$) and percentile coefficient distributions (M2 volume/premium/TE) are persisted to CSV, the M3 leave-one-cluster-out table and the full $2^{13}$ exact sign-flip permutation $t^\star$ array are persisted, and a one-shot orchestrator regenerates every reported number from raw inputs while emitting an input-hash rulebook and a manifest mapping each cited statistic to its source artifact. See the Data \& Code Availability statement (Section~\ref{subsec:data_code_avail}).
+
+These constraints suggest several research paths. Derivatives pricing around weekend and post-holiday opens could be investigated, including whether implied volatilities and risk reversals on ETF options embed a systematic premium for clock risk and gap uncertainty. Microstructure studies using full depth-of-book data could quantify the contribution of spread versus depth to observed dislocations and map the time profile of liquidity recovery after the opening print. The primary market channel warrants targeted evidence: authorized participant behavior---creation/redemption timing, inventory carry into the weekend, and hedging protocols---could be linked to subsequent secondary-market gaps and premiums. More broadly, comparative tests across assets with different trading calendars, alternative opening auction designs, or continuous trading extensions would clarify which design features attenuate (or amplify) the documented clock-friction effects.
+
+\subsection{Data and code availability}
+\label{subsec:data_code_avail}
+The complete analysis pipeline is preserved as run-once Python scripts (stdlib for ETL and variable construction; pandas / NumPy / statsmodels / matplotlib for inference). Inputs are: (i) 1-minute ETF OHLCV bars sourced from a vendor-provided XNAS-ITCH file (\texttt{raw/xnas/}); (ii) 1-minute BTC/USD OHLCV bars from CoinDesk (CCCAGG-aggregated; \texttt{data/market/btc-usd/}); (iii) per-ETF end-of-day NAV CSVs (\texttt{data/etf/nav/}); and (iv) an NYSE holiday calendar (\texttt{data/reference/holidays.csv}). A one-shot orchestrator, \texttt{scripts/reproduce\_all.py}, executes the full pipeline from raw inputs in dependency order, anchors all outputs to a single timestamped directory (\texttt{output/\_paper\_run/<ts>/}), and emits two reproducibility artifacts: a \texttt{rulebook.json} recording every tunable parameter (bootstrap seeds, ETF inclusion thresholds, winsorization tails, snapshot windows) and SHA-256 hashes of the five raw input CSVs, and a \texttt{manifest.json} mapping every paper-cited statistic (M1 $\beta_1$ for both specifications, the $\beta=100$ benchmark Wald and bootstrap $p$-values, M2 $\delta_1$/$\phi_1$/$\theta_1$ with cluster-robust and percentile bootstrap intervals, the full M3 holiday $\beta$ with cluster, bootstrap, LOCO, and exact-permutation diagnostics, the M3 sample-attrition selection-bias regression, and the open-time and EOD-resolved \$/M dollar-cost tables) to its source artifact. The raw bootstrap $t^\star$ and $\beta^\star$ arrays are persisted as CSVs alongside the JSON summaries; the LOCO per-cluster fits and the exhaustive $2^{13}=8{,}192$ exact-permutation $t^\star$ values are likewise persisted. Code, the rulebook, and the manifest constitute a self-contained reproducibility package available at \url{https://github.com/namanhz/FINANA-D-25-04060}; the README in that repository documents the one-off raw-data ingestion (which requires a CoinDesk Data API key) and the in-pipeline analysis steps that reproduce every paper-cited statistic.
+
+\appendix
+
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\section*{Appendix A. Supplementary data}
+\addcontentsline{toc}{section}{Appendix A. Supplementary data}
+
+\subsection*{A.1. Supplementary Tables}
+
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.95}
+  \scriptsize
+  \caption{Full M1 regression with controls and fixed effects (cluster-robust).}
+  \label{tab:A1_M1_full}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X  r r r r r r r @{}}
+    \toprule
+    \textbf{Term} & \textbf{Coef} & \textbf{SE$_{\text{cl}}$} & \textbf{$t$} & \textbf{$p_{\text{cl}}$} & \textbf{95\% CI low} & \textbf{95\% CI high} & \textbf{$p_{\text{boot}}$} \\ \midrule
+Intercept & 76.45 & 37.42 & 2.04 & 0.041 & 3.11 & 149.79 &  \\
+abs\_r\_wkend\_pct & 77.57 & 7.28 & 10.66 & 0.000 & 63.30 & 91.83 &  \\
+I\_weekend\_neg & -32.52 & 19.80 & -1.64 & 0.101 & -71.34 & 6.29 &  \\
+abs\_prem\_bps & -0.77 & 0.49 & -1.57 & 0.117 & -1.74 & 0.19 &  \\
+te\_bps & 3.20 & 2.85 & 1.12 & 0.262 & -2.38 & 8.77 &  \\
+ln\_adv & -0.25 & 2.37 & -0.10 & 0.916 & -4.91 & 4.42 &  \\
+ln\_mcap & -0.07 & 1.93 & -0.04 & 0.971 & -3.85 & 3.71 &  \\
+ETF:ARKB & -12.23 & 16.66 & -0.73 & 0.468 & -45.90 & 21.44 &  \\
+ETF:BITB & -2.00 & 13.79 & -0.14 & 0.888 & -29.01 & 25.01 &  \\
+ETF:BRRR & -57.99 & 46.50 & -1.25 & 0.213 & -149.12 & 33.15 &  \\
+ETF:DEFI & -12.68 & 19.24 & -0.66 & 0.514 & -50.39 & 25.03 &  \\
+ETF:EZBC & -13.63 & 21.65 & -0.63 & 0.533 & -56.07 & 28.82 &  \\
+ETF:FBTC & 24.61 & 23.53 & 1.05 & 0.299 & -22.12 & 71.35 &  \\
+ETF:HODL & -9.42 & 16.68 & -0.56 & 0.573 & -42.97 & 24.12 &  \\
+ETF:IBIT & 18.83 & 19.19 & 0.98 & 0.329 & -19.77 & 57.42 &  \\
+Mon:2024-12 & 61.45 & 27.31 & 2.25 & 0.025 & 7.92 & 115.00 &  \\
+Mon:2025-01 & 96.93 & 36.30 & 2.67 & 0.011 & 25.69 & 168.17 &  \\
+Mon:2025-02 & 60.46 & 31.86 & 1.90 & 0.060 & -2.00 & 122.92 &  \\
+Mon:2025-03 & 86.23 & 39.28 & 2.20 & 0.028 & 9.23 & 163.22 &  \\
+Mon:2025-04 & 41.31 & 52.86 & 0.78 & 0.435 & -62.29 & 144.91 &  \\
+Mon:2025-05 & 49.92 & 30.35 & 1.64 & 0.100 & -9.58 & 109.41 &  \\
+Mon:2025-06 & 104.38 & 76.92 & 1.36 & 0.175 & -46.38 & 255.15 &  \\
+Mon:2025-07 & -9.13 & 25.82 & -0.35 & 0.724 & -59.74 & 41.48 &  \\
+ETF:BTCW & -38.38 & 18.28 & -2.10 & 0.036 & -74.22 & -2.55 &  \\
+ETF:GBTC & -57.14 & 17.53 & -3.26 & 0.002 & -91.52 & -22.76 &  \\
+ETF:HODL\_alt & -5.33 & 19.41 & -0.27 & 0.789 & -44.43 & 33.78 &  \\
+ETF:IBIT\_alt & 12.27 & 16.51 & 0.74 & 0.466 & -20.18 & 44.72 &  \\
+ETF:ARKB\_alt & 1.73 & 18.45 & 0.09 & 0.926 & -34.42 & 37.88 &  \\
+ETF:FBTC\_alt & 6.38 & 19.36 & 0.33 & 0.742 & -31.55 & 44.31 &  \\
+ETF:BITB\_alt & 27.26 & 33.83 & 0.81 & 0.424 & -40.56 & 95.07 &  \\
+ETF:DEFI\_alt & -12.11 & 24.62 & -0.49 & 0.624 & -60.37 & 36.15 &  \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Dependent variable: absolute Monday gap (bps). The expanded M1 specification adds the post-treatment controls $|\text{Prem}|$, $\text{TE}$, $\mathbf{1}[\text{AfterHoliday}]$, and the two market-state regressors $\ln(\text{adv})$ and $\ln(\text{mcap})$ to the parsimonious specification reported in the main text (Table~\ref{tab:model_m1_results}). All estimates are produced by the current pipeline (\texttt{scripts/m1\_gap\_equation.py} with \texttt{spec=expanded}; tag~=~\texttt{full}); ETF and calendar fixed effects are included; standard errors are clustered by ISO week. Model diagnostics: $R^2=0.715$; $n=571$; clusters=73. The wild cluster bootstrap-$t$ $p$-value for the target coefficient ($|r^{\text{Wkend}}|_{\%}$) is $<0.001$ under $H_0:\beta_1=0$ and $\approx 0$ under the benchmark $H_0:\beta_1=100$; the corresponding raw $t^\star$ arrays are persisted to \texttt{output/models\_inference/<ts>/m1\_full\_tstats\_null0.csv} and \texttt{m1\_full\_tstats\_null100.csv} for independent verification. Per-coefficient bootstrap $p$-values for the non-target regressors are not reported because the wild-bootstrap procedure is centered on the single coefficient of interest by construction.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{Full M3 (Holiday) regression with controls and fixed effects (cluster-robust).}
+  \label{tab:A1_M3_full}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X  r r r r r r r @{}}
+    \toprule
+    \textbf{Term} & \textbf{Coef} & \textbf{SE$_{\text{cl}}$} & \textbf{$t$} & \textbf{$p_{\text{cl}}$} & \textbf{95\% CI low} & \textbf{95\% CI high} & \textbf{$p_{\text{boot}}$} \\ \midrule
+Intercept & -22.50 & 12.49 & -1.80 & 0.091 & -47.00 & 2.00 &  \\
+abs\_r\_holiday\_pct & 114.98 & 5.58 & 20.62 & 0.000 & 104.05 & 125.91 & 0.007 \\
+I\_holiday\_neg & -10.07 & 13.33 & -0.76 & 0.452 & -36.18 & 16.05 &  \\
+abs\_prem\_bps & 0.54 & 0.35 & 1.55 & 0.135 & -0.18 & 1.26 &  \\
+te\_bps & 1.29 & 1.13 & 1.15 & 0.266 & -0.94 & 3.52 &  \\
+ln\_adv & -1.24 & 0.95 & -1.30 & 0.211 & -3.10 & 0.62 &  \\
+ln\_mcap & 0.37 & 0.78 & 0.47 & 0.646 & -1.19 & 1.93 &  \\
+Mon:2024-11 & 7.60 & 7.57 & 1.00 & 0.330 & -7.24 & 22.44 &  \\
+Mon:2024-12 & 8.24 & 5.08 & 1.62 & 0.113 & -1.73 & 18.22 &  \\
+Mon:2025-01 & 18.91 & 9.72 & 1.95 & 0.072 & -1.86 & 39.68 &  \\
+Mon:2025-02 & 1.40 & 7.64 & 0.18 & 0.858 & -14.46 & 17.26 &  \\
+Mon:2025-03 & 14.29 & 9.89 & 1.44 & 0.173 & -6.88 & 35.46 &  \\
+Mon:2025-04 & -6.33 & 11.34 & -0.56 & 0.583 & -28.58 & 15.92 &  \\
+Mon:2025-05 & 3.44 & 6.83 & 0.50 & 0.625 & -10.04 & 16.92 &  \\
+Mon:2025-06 & -3.23 & 9.06 & -0.36 & 0.726 & -21.18 & 14.72 &  \\
+ETF:ARHB & -7.43 & 7.40 & -1.00 & 0.326 & -22.00 & 7.14 &  \\
+ETF:BITB & -3.36 & 9.06 & -0.37 & 0.716 & -21.31 & 14.59 &  \\
+ETF:BRRR & -19.52 & 12.45 & -1.57 & 0.133 & -44.01 & 4.98 &  \\
+ETF:DEFI & -5.06 & 10.37 & -0.49 & 0.629 & -25.40 & 15.28 &  \\
+ETF:EZBC & -10.62 & 9.44 & -1.13 & 0.277 & -29.44 & 8.20 &  \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Dependent variable: absolute post-holiday gap (bps). Produced by \texttt{scripts/m3\_holiday\_replication.py}; ETF fixed effects and month-of-year fixed effects included; standard errors clustered by ISO week. Model diagnostics: $R^2=0.9883$; $n=104$; clusters$=13$. Wild cluster bootstrap-$t$ $p$-values are computed for the target coefficient $|r^{\text{Holiday}}|_{\%}$ ($p_{\text{boot}}=0.007$); the small-cluster robustness diagnostics described in Section~\ref{subsec:holiday_m3} (LOCO range $[98.86, 121.44]$ and exact $2^{13}$ sign-flip permutation $p_{\text{perm}}=0.0062$) are persisted to \texttt{output/m3\_holiday\_replication/m3\_loco\_table.csv} and \texttt{m3\_signflip\_tstats.csv}.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+
+
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{Placebo regressions: current Monday gap on next weekend return.}
+  \label{tab:A1_placebo_full}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r r r r r r r @{}}
+    \toprule
+    \textbf{Term} & \textbf{Coef} & \textbf{SE$_{\mathrm{cl}}$} & \textbf{$t$} & \textbf{$p_{\mathrm{cl}}$} & \textbf{95\% CI low} & \textbf{95\% CI high} & \textbf{$p_{\mathrm{boot}}$} \\ 
+    \midrule
+P1: lead-only — Intercept & 47.86 & 16.27 & 2.94 & 0.004 & 15.99 & 79.73 & \\
+P1: lead-only — $|r^{\mathrm{Wkend}}|_{\%}$ (lead $t{+}1$) & -23.53 & 10.26 & -2.29 & 0.023 & -44.26 & -2.80 & 0.489 \\
+P2: with contemporaneous control — Intercept & 32.11 & 16.03 & 2.00 & 0.047 & 0.32 & 63.90 & \\
+P2: with contemporaneous control — $|r^{\mathrm{Wkend}}|_{\%}$ (contemporaneous) & 74.76 & 7.49 & 9.99 & 0.000 & 60.02 & 89.49 & \\
+P2: with contemporaneous control — $|r^{\mathrm{Wkend}}|_{\%}$ (lead $t{+}1$) & -6.68 & 3.29 & -2.03 & 0.043 & -13.14 & -0.22 & 0.506 \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Dependent variable: absolute Monday gap (bps). P1 includes only the lead driver $|r^{\mathrm{Wkend}}|_{t+1}$; P2 adds the contemporaneous control $|r^{\mathrm{Wkend}}|_{t}$. Standard errors clustered by ISO week; ETF and calendar fixed effects included in estimation although FE coefficients were not stored in the artifacts. Samples: $n=448$; clusters=56.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+
+\subsection*{A.2. Supplementary Results}
+
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{Regression results for the $TE_{open}$ proxy metric (cluster-robust).}
+  \label{tab:A2_teopen_proxy}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X r r r r r r @{}}
+    \toprule
+    \textbf{Term} & \textbf{Coef} & \textbf{SE$_{\text{cl}}$} & \textbf{$t$} & \textbf{$p_{\text{cl}}$} & \textbf{95\% CI low} & \textbf{95\% CI high} \\ \midrule
+    Intercept      & 10.3834 & 0.8334 & 12.4593 & 0.0000 &  8.7500 & 12.0169 \\
+    $|\text{Gap}|$ (bps) &  0.0053 & 0.0039 &  1.3692 & 0.1709 & -0.0023 &  0.0129 \\
+    \addlinespace
+    \multicolumn{7}{@{}l@{}}{\emph{Fixed effects:} ETF dummies; month-of-year dummies (coefficients suppressed to conserve width).}\\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Dependent variable: $TE_{open}$ proxy: $TE^{\text{open}}_{i,t}=|(\ln \text{Open5VWAP}^{\text{ETF}}_{i,t}-\ln \text{Close}^{\text{ETF}}_{i,t-1})-r^{\text{Wkend}}_{t}|$ scaled to bps. Standard errors clustered by ISO week. Diagnostics: $R^2=0.234$; $n=571$; clusters $=73$. Re-estimated by the current pipeline (\texttt{scripts/m2\_liquidity\_stress.py}); the corresponding raw $\beta^\star$ bootstrap array is persisted to \texttt{output/m2\_liquidity\_stress/m2\_te\_beta\_boot.csv}.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{3pt} % tighter columns to ensure fit
+  \renewcommand{\arraystretch}{1.08}
+  \scriptsize
+  \caption{Wild-cluster bootstrap $p$-values and cluster-robust 95\% CIs for key models (M1, M2).}
+  \label{tab:A2_bootstrap_summary}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} l l l r r l r l @{}}
+    \toprule
+    \textbf{Model} & \textbf{DV} & \textbf{Regressor} &
+    \textbf{Coef} & \textbf{SE\textsubscript{cl}} &
+    \textbf{95\% CI (cl)} & \textbf{$p_{\text{boot}}$} & \textbf{n / k / B} \\ \midrule
+    M1 & $|\text{Gap}|$ (bps)      & $|r^{\mathrm{Wkend}}|_{\%}$ & 77.57 & 7.28 & [63.30, 91.83] & 0.0000 & 571 / 73 / 2000 \\
+    M2 & $\ln(\text{Vol\$})$       & $|\text{Gap}|$ (bps)        & 0.0008 & 0.0003 & [0.0002, 0.0014] & 0.0875 & 571 / 73 / 2000 \\
+    M2 & $|\text{Prem}|$ (bps)     & $|\text{Gap}|$ (bps)        & 0.0098 & 0.0089 & [-0.0076, 0.0272] & 0.4363 & 571 / 73 / 2000 \\
+    M2 & $\text{TE}$ (bps)         & $|\text{Gap}|$ (bps)        & 0.0053 & 0.0039 & [-0.0023, 0.0129] & 0.3573 & 571 / 73 / 2000 \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Notes: Bootstrap: wild cluster-$t$ with ISO-week clusters; $B=2000$. The percentile bootstrap CI bounds for the M2 target coefficients ($\delta_1$, $\phi_1$, $\theta_1$) are stored in \texttt{m2\_report.json} under each \texttt{target\_coef.ci\_boot\_pct}; the corresponding raw $\beta^\star$ arrays are persisted as CSVs for independent verification. The volume CI excludes zero; the premium and TE CIs straddle zero, consistent with the bootstrap $p$-values reported above.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\subsection*{A.3. Supplementary Figures}
+
+% ---------- Figure A3.1: Time-series diagnostics with DST / early-close ----------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{A3_1_timeseries_diagnostics_dst_earlyclose.png}
+  \caption{Time-series diagnostics with DST and early-close annotations. Panel~A plots the cross-ETF median of the absolute Monday opening gap \(|\text{Gap}|\) (bps) by week; Panel~B plots the corresponding median Monday dollar volume (millions). Red dashed vertical lines mark Mondays following U.S. DST transitions; gold dotted lines mark early-close Fridays (e.g., Jul~3, Black Friday, Dec~24). The figure was produced from stored, normalized artifacts; no re-estimation was performed.}
+  \label{fig:A3_timeseries_dst_earlyclose}
+\end{figure}
+
+% ---------- Figure A3.2 (optional): Per-ETF M1 betas (forest plot) ----------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{A3_2_forest_plot_per_etf_m1_beta.png}
+  \caption{Per-ETF \(\beta_1\) estimates from Model~M1 with 95\% cluster-robust confidence intervals. Points show ETF-specific pass-through of \(|r^{\mathrm{Wkend}}|_{\%}\) into the Monday opening gap (bps per 1\%); the vertical dashed line denotes zero. Included as an optional diagnostic for cross-sectional heterogeneity; values are taken from stored estimation outputs.}
+  \label{fig:A3_forest_m1}
+\end{figure}
+
+
+\subsection*{A.4. Data Details}
+List of observations removed during data cleaning, with dates and reasons, compiled from the stored cleaning log artifacts (no re-estimation performed).
+
+% ---------- Table A4.1: Summary by reason ----------
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{Summary of dropped observations by reason.}
+  \label{tab:A4_cleaning_summary}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X r r @{}}
+    \toprule
+    \textbf{Reason} & \textbf{Dropped} & \textbf{\% of input} \\ \midrule
+    open\_missing  & 435 & 10.57 \\
+    ipo\_window    & 110 &  2.67 \\
+    close\_outlier &   4 &  0.10 \\
+    late\_open     &   0 &  0.00 \\
+    halt           &   0 &  0.00 \\
+    invalid\_close &   0 &  0.00 \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Percentages are relative to the total raw input records reported in the cleaning metadata.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+% ---------- Table A4.2: IPO-window exclusions ----------
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{IPO-window exclusions by ETF (calendar days removed from sample).}
+  \label{tab:A4_ipo_ranges}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X l l r @{}}
+    \toprule
+    \textbf{ETF} & \textbf{Start} & \textbf{End} & \textbf{Days} \\ \midrule
+    ARKB & 2024-01-11 & 2024-01-25 & 10 \\
+    BITB & 2024-01-11 & 2024-01-25 & 10 \\
+    BRRR & 2024-01-11 & 2024-01-25 & 10 \\
+    BTCO & 2024-01-11 & 2024-01-25 & 10 \\
+    BTCW & 2024-01-11 & 2024-01-25 & 10 \\
+    DEFI & 2024-01-11 & 2024-01-25 & 10 \\
+    EZBC & 2024-01-11 & 2024-01-25 & 10 \\
+    FBTC & 2024-01-11 & 2024-01-25 & 10 \\
+    GBTC & 2024-01-11 & 2024-01-25 & 10 \\
+    HODL & 2024-01-11 & 2024-01-25 & 10 \\
+    IBIT & 2024-01-11 & 2024-01-25 & 10 \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Per-ticker IPO “quiet window” removed prior to analysis; see Section~2 for sample construction details.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+% ---------- Table A4.3: Explicit ETF–date pairs (examples) ----------
+\begin{table}[H]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.10}
+  \scriptsize
+  \caption{Examples of ETF–date pairs dropped and reasons.}
+  \label{tab:A4_examples}
+  \begin{threeparttable}
+  \begin{tabularx}{\textwidth}{@{} X l l @{}}
+    \toprule
+    \textbf{Reason} & \textbf{ETF} & \textbf{Date} \\ \midrule
+    open\_missing  & BTCO & 2024-02-08 \\
+    open\_missing  & BTCO & 2024-02-12 \\
+    open\_missing  & BTCO & 2024-03-26 \\
+    open\_missing  & BTCO & 2024-04-23 \\
+    open\_missing  & BTCO & 2024-04-29 \\
+    close\_outlier & DEFI & 2024-11-19 \\
+    close\_outlier & DEFI & 2024-11-21 \\
+    close\_outlier & DEFI & 2025-01-02 \\
+    close\_outlier & DEFI & 2025-01-21 \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]
+    \footnotesize
+    \item Expanded from the cleaning log artifact's example field; not an exhaustive list of all dropped rows. Full provenance is recorded in the pipeline logs.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+
+\subsection*{A.5. Selection-Bias Test on Missing-Opening Observations}
+\label{subsec:A_selection_bias}
+
+This subsection documents the formal selection-bias regression on the missing-opening attrition. The pipeline drops 435 ETF-day Monday observations (10.57\% of the raw panel) because no trade prints within the 09:30:00--09:34:59 ET opening window, making the Open5VWAP undefined. If high-$|r^{\text{Wkend}}|$ Mondays were disproportionately likely to be dropped, the M1 pass-through coefficient would be biased \emph{toward zero} (extreme weekend moves would be under-represented). Conversely, if calm Mondays were disproportionately dropped, $\hat{\beta}_1$ could be biased \emph{away from zero}. A linear probability model addresses the question directly.
+
+\paragraph{Specification.} On the pre-clean Monday subsample of \texttt{data/analysis/weekend\_gap\_variables.csv} (Mondays only; weekend BTC return already constructed before cleaning), the \texttt{open\_missing\_flag} from \texttt{data/etf/etf\_daily.csv} is merged in on $(\text{date}, \text{ticker})$ and the following specification is estimated
+\begin{equation}
+    \Pr(\text{open\_missing}_{i,t} = 1) = \alpha_i + \tau_m + \gamma \cdot |r^{\text{Wkend}}_t|_{\%} + \eta_{i,t},
+\end{equation}
+where $\alpha_i$ is an ETF fixed effect, $\tau_m$ is a Month fixed effect, and standard errors are clustered by ISO calendar week. Two samples are reported: (a) the full pre-clean Monday panel of all eleven listed ETFs, and (b) the eight-ETF M1-included subset (ARKB, BITB, BRRR, BTCO, EZBC, FBTC, GBTC, IBIT), which is the population on which the M1 estimate is actually fit.
+
+\paragraph{Results.}
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\scriptsize
+\caption{Selection-bias test: does $|r^{\text{Wkend}}|$ predict missing-opening status?}
+\label{tab:A5_selection_bias}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{@{} X r r r r r r @{}}
+\toprule
+\textbf{Sample} & \textbf{$n$} & \textbf{ISO-week clusters} & \textbf{$n_{\text{missing}}$} & \textbf{$\hat{\gamma}$ on $|r^{\text{Wkend}}|_{\%}$} & \textbf{SE$_{\text{cl}}$} & \textbf{$p$ (two-sided)} \\ \midrule
+Full pre-clean panel (11 ETFs)  & 785 & 74 & 77 (9.8\%) & $-0.0051$ & $0.0017$ & $0.003$ \\
+M1-included subset (8 ETFs)     & 592 & 74 & 14 (2.4\%) & $-0.0013$ & $0.0011$ & $0.226$ \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Linear probability model with ETF and Month fixed effects; standard errors clustered by ISO calendar week. Estimates produced by \texttt{scripts/selection\_bias.py}; artifacts at \texttt{output/selection\_bias/<ts>/} including the raw coefficient table and a human-readable summary.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Interpretation.} On the full eleven-ETF pre-clean panel, the coefficient is negative and significant at the 1\% level: high-$|r^{\text{Wkend}}|$ Mondays are \emph{less} likely to have missing opens, consistent with the intuition that designated market makers are particularly attentive to opening prints on Mondays following large weekend BTC moves. However, this full-panel result is mechanically driven by the three ETFs (BTCW, DEFI, HODL) that fail the M1 coverage gate---these tickers have sparse opening prints on calm Mondays and become much more reliably present on volatile Mondays. Once restricted to the eight ETFs that actually drive M1 (where only $14/592=2.4\%$ of Monday rows have missing opens), the coefficient is statistically indistinguishable from zero ($\hat{\gamma}=-0.0013$, $p=0.226$). The implication is that the M1 pass-through estimate is \emph{not} systematically biased by attrition on the weekend-return dimension. If anything, the residual sign suggests that the M1 estimate may very slightly overstate the average pass-through (by under-representing the calmest Mondays), but the direction is the opposite of what would arise from missing-at-random-failure on extreme weekends, and the magnitude is statistically null. The M1 estimates are therefore retained without adjustment, and this diagnostic stands as evidence that the headline pass-through is plausibly unbiased on the dimension Reviewer~\#2 raised in Comment~6.
+
+
+\label{app1}
+
+\bibliographystyle{elsarticle-harv} 
+\bibliography{mybib.bib}
+
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.
+
+

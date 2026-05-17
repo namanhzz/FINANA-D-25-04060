@@ -1,0 +1,42 @@
+date,name,is_holiday,is_after_holiday
+2024-01-01,New Year's Day,1,0
+2024-01-02,New Year's Day,0,1
+2024-01-15,Martin Luther King Jr. Day,1,0
+2024-01-16,Martin Luther King Jr. Day,0,1
+2024-02-19,Presidents' Day,1,0
+2024-02-20,Presidents' Day,0,1
+2024-03-29,Good Friday,1,0
+2024-04-01,Good Friday,0,1
+2024-05-27,Memorial Day,1,0
+2024-05-28,Memorial Day,0,1
+2024-06-19,Juneteenth National Independence Day,1,0
+2024-06-20,Juneteenth National Independence Day,0,1
+2024-07-04,Independence Day,1,0
+2024-07-05,Independence Day,0,1
+2024-09-02,Labor Day,1,0
+2024-09-03,Labor Day,0,1
+2024-11-28,Thanksgiving Day,1,0
+2024-11-29,Thanksgiving Day,0,1
+2024-12-25,Christmas Day,1,0
+2024-12-26,Christmas Day,0,1
+2025-01-01,New Year's Day,1,0
+2025-01-02,New Year's Day,0,1
+2025-01-20,Martin Luther King Jr. Day,1,0
+2025-01-21,Martin Luther King Jr. Day,0,1
+2025-02-17,Presidents' Day,1,0
+2025-02-18,Presidents' Day,0,1
+2025-04-18,Good Friday,1,0
+2025-04-21,Good Friday,0,1
+2025-05-26,Memorial Day,1,0
+2025-05-27,Memorial Day,0,1
+2025-06-19,Juneteenth National Independence Day,1,0
+2025-06-20,Juneteenth National Independence Day,0,1
+2025-07-04,Independence Day,1,0
+2025-07-07,Independence Day,0,1
+2025-09-01,Labor Day,1,0
+2025-09-02,Labor Day,0,1
+2025-11-27,Thanksgiving Day,1,0
+2025-11-28,Thanksgiving Day,0,1
+2025-12-25,Christmas Day,1,0
+2025-12-26,Christmas Day,0,1
+

@@ -1,0 +1,11 @@
+# Pipeline dependencies (Python >= 3.9 for zoneinfo)
+pandas>=2.0,<3.0
+numpy>=1.24,<2.0
+statsmodels>=0.14,<1.0
+matplotlib>=3.7,<4.0
+
+# Tested with these versions on Windows / Python 3.10:
+# pandas==2.3.3
+# numpy==1.26.4
+# statsmodels==0.14.4
+# matplotlib==3.10.1

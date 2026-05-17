@@ -1,0 +1,3 @@
+M3 pooled OLS: beta(abs_r_hol_pct) = 114.981237, p_cluster = 0.000, p_boot = 0.006, CI95 = [105.412, 124.839], R2 = 0.988, n = 104, clusters = 13
+LOCO (drop one ISO-week cluster at a time): beta in [98.856, 121.445], median = 114.981, max |drop| from baseline = 16.125, n_drops = 13, n_valid = 13
+Exact sign-flip permutation (2^13 = 8192 enumerations): p_perm = 0.0062, t_obs = 20.622

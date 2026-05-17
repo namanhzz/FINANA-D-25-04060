@@ -1,0 +1,3 @@
+volume: beta(|Gap|_bps) = 0.0008 (se=0.0003, t=2.46, p=0.014); n=571, R2=0.912, clusters=73
+premium: beta(|Gap|_bps) = 0.0098 (se=0.0089, t=1.10, p=0.269); n=571, R2=0.317, clusters=73
+te: beta(|Gap|_bps) = 0.0053 (se=0.0039, t=1.37, p=0.171); n=571, R2=0.234, clusters=73

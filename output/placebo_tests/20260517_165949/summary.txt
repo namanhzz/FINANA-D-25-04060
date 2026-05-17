@@ -1,0 +1,4 @@
+P1 lead-only: gamma = -23.5298, SE = 10.5765, t = -2.225, p_cluster = 0.026, p_boot = 0.489, R2 = 0.272, n = 448, clusters = 56
+P2 w/ volatility control: beta = 74.7585, gamma = -6.6794, SE_gamma = 3.2946, t_gamma = -2.027, p_gamma_cluster = 0.043, p_gamma_boot = 0.506, R2 = 0.928, n = 448, clusters = 56
+P2+ (t+2): gamma2 = -5.3454, SE = 3.1480, t = -1.698, p_cluster = 0.089, p_boot = 0.400, R2 = 0.930, n = 440, clusters = 55
+FWL residual test: beta_res = -6.6794, SE = 3.1972, t = -2.089, p_cluster = 0.037; corr(|r_t|,|r_t+1|) = -0.106

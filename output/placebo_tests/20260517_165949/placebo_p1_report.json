@@ -1,0 +1,24 @@
+{
+  "timestamp": "20260517_165949",
+  "spec": "P1: |Gap| ~ FE + |r_wkend|_{t+1}",
+  "input": "data/analysis/weekend_gap_variables_normalized.csv",
+  "included_etfs": [
+    "ARKB",
+    "BITB",
+    "BRRR",
+    "BTCO",
+    "EZBC",
+    "FBTC",
+    "GBTC",
+    "IBIT"
+  ],
+  "n": 448,
+  "r2": 0.2717010496818867,
+  "clusters": 56,
+  "gamma_lead": -23.529800303312896,
+  "se_lead": 10.57649908232592,
+  "t_lead": -2.2247248470557577,
+  "p_lead_cluster": 0.02609971519598009,
+  "p_lead_boot": 0.489,
+  "table": "output/placebo_tests\\20260517_165949\\placebo_p1_table.csv"
+}

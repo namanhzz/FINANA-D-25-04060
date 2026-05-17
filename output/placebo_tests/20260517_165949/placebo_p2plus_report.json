@@ -1,0 +1,13 @@
+{
+  "timestamp": "20260517_165949",
+  "spec": "P2+: |Gap| ~ FE + |r_wkend|_t + |r_wkend|_{t+1} + |r_wkend|_{t+2}",
+  "n": 440,
+  "r2": 0.9297510866070565,
+  "clusters": 55,
+  "gamma2_lead2": -5.345399200706311,
+  "se_lead2": 3.147971043112712,
+  "t_lead2": -1.6980458611273574,
+  "p_lead2_cluster": 0.08949910641554504,
+  "p_lead2_boot": 0.3995,
+  "table": "output/placebo_tests\\20260517_165949\\placebo_p2plus_table.csv"
+}

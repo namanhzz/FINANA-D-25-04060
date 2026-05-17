@@ -1,0 +1,63 @@
+{
+  "beta1_primary": 77.56690869867239,
+  "beta1_alternative": 79.30473365271462,
+  "drift_pct": 2.240420539115759,
+  "threshold_pct": 30.0,
+  "validation_pass": true,
+  "pval_primary": 0.0,
+  "pval_alternative": 0.0,
+  "bootstrap_primary": {
+    "B": 2000,
+    "seed": 123,
+    "null_value": 0.0,
+    "t_obs": 10.655777296946715,
+    "p_wild_cluster": 0.0,
+    "t_stats_summary": {
+      "mean": 0.0013652160691299518,
+      "std": 0.6734690300029635,
+      "min": -1.4587826198843392,
+      "max": 1.4397278724519311,
+      "p01": -1.2069866811462058,
+      "p025": -1.093527920559435,
+      "p05": -0.9766610948892206,
+      "p50": -0.012669152317168319,
+      "p95": 0.9806663950680227,
+      "p975": 1.0693439929518112,
+      "p99": 1.1999088978443857
+    },
+    "t_boot_endpoints": {
+      "level": 0.95,
+      "lower": -1.093527920559435,
+      "upper": 1.0693439929518112,
+      "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+    }
+  },
+  "bootstrap_alternative": {
+    "B": 2000,
+    "seed": 123,
+    "null_value": 0.0,
+    "t_obs": 11.940740286805356,
+    "p_wild_cluster": 0.0,
+    "t_stats_summary": {
+      "mean": 0.0006145549348705624,
+      "std": 0.49133643083801354,
+      "min": -1.3566800809699568,
+      "max": 1.4326318104422069,
+      "p01": -1.0382740001542883,
+      "p025": -0.918743616788429,
+      "p05": -0.7891965977102473,
+      "p50": 0.0017580985677403092,
+      "p95": 0.7839183443250023,
+      "p975": 0.8852995015936859,
+      "p99": 1.0458977370579687
+    },
+    "t_boot_endpoints": {
+      "level": 0.95,
+      "lower": -0.918743616788429,
+      "upper": 0.8852995015936859,
+      "note": "Percentile endpoints of bootstrap t* distribution under H0: beta = null_value."
+    }
+  },
+  "input_primary": "data/analysis/weekend_gap_variables_normalized.csv",
+  "input_alternative": "data/analysis/weekend_gap_variables_normalized_alt.csv"
+}
